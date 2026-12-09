@@ -6,7 +6,7 @@
     <title>YPI Miftahun Najah | MTs Miftahun Najah & SMA Islam As-Salsabila</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans & Amiri (untuk sentuhan kaligrafi/arab jika perlu) -->
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -135,7 +135,6 @@
                     <a href="#program" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Program Unggulan</a>
                     <a href="#berita" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Berita & Agenda</a>
                     <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Kontak</a>
-                    <!-- Status Admin Header (Muncul saat login) -->
                     <button id="header-admin-btn" onclick="handleAdminAccess()" class="px-3 py-2 rounded-lg text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition flex items-center gap-1.5 cursor-pointer" title="Kelola Konten Website">
                         <i class="fa-solid fa-user-shield"></i>
                         <span id="header-admin-label">Admin</span>
@@ -148,7 +147,7 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="flex items-center lg:hidden gap-2">
-                    <button onclick="handleAdminAccess()" class="bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold px-2.5 py-2 rounded-lg">
+                    <button onclick="handleAdminAccess()" class="bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold px-2.5 py-2 rounded-lg" aria-label="Panel Admin">
                         <i class="fa-solid fa-user-shield"></i>
                     </button>
                     <a href="#ppdb" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg shadow">
@@ -202,7 +201,7 @@
         </div>
     </div>
 
-    <!-- 2. Hero Section -->
+    <!-- Hero Section -->
     <section id="beranda" class="relative islamic-pattern text-white overflow-hidden">
         <!-- Decorative Glow -->
         <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
@@ -222,7 +221,7 @@
                     </h1>
 
                     <p id="hero-desc-text" class="text-emerald-100/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Selamat datang di portal resmi <strong>Yayasan Pendidikan Islam (YPI) Miftahun Najah</strong>. Lembaga pendidikan terpadu yang memadukan kurikulum nasional modern dengan nilai-nilai keislaman melalui jenjang <strong>MTs Miftahun Najah</strong> dan <strong>SMA Islam As-Salsabila</strong>.
+                        Selamat datang di portal resmi Yayasan Pendidikan Islam (YPI) Miftahun Najah. Lembaga pendidikan terpadu yang memadukan kurikulum nasional modern dengan nilai-nilai keislaman melalui jenjang MTs Miftahun Najah dan SMA Islam As-Salsabila.
                     </p>
 
                     <!-- Action Buttons -->
@@ -254,10 +253,9 @@
                 <!-- Right Visual Card -->
                 <div class="lg:col-span-5">
                     <div class="relative mx-auto max-w-md lg:max-w-none">
-                        <!-- Main Card -->
                         <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 shadow-2xl">
                             <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-emerald-900">
-                                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80" 
+                                <img id="hero-main-image" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80" 
                                      onerror="this.src='https://placehold.co/800x600/064e3b/fbbf24?text=YPI+Miftahun+Najah'"
                                      alt="Kegiatan Belajar Santri dan Siswa YPI Miftahun Najah" 
                                      class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
@@ -314,7 +312,7 @@
         </div>
     </section>
 
-    <!-- 5. Statistik Singkat (Floating Bar) -->
+    <!-- Statistik Singkat (Floating Bar) -->
     <section class="relative z-20 -mt-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-100 p-6 sm:p-8">
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
@@ -323,8 +321,8 @@
                         <i class="fa-solid fa-users text-xl sm:text-2xl"></i>
                     </div>
                     <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 counter" data-target="850">850+</p>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Peserta Didik Aktif</p>
+                        <p id="stat-val-1" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="850">850+</p>
+                        <p id="stat-lbl-1" class="text-xs sm:text-sm text-slate-500 font-medium">Peserta Didik Aktif</p>
                     </div>
                 </div>
 
@@ -333,8 +331,8 @@
                         <i class="fa-solid fa-chalkboard-user text-xl sm:text-2xl"></i>
                     </div>
                     <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 counter" data-target="65">65+</p>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Guru & Asatidz Kompeten</p>
+                        <p id="stat-val-2" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="65">65+</p>
+                        <p id="stat-lbl-2" class="text-xs sm:text-sm text-slate-500 font-medium">Guru & Asatidz Kompeten</p>
                     </div>
                 </div>
 
@@ -343,8 +341,8 @@
                         <i class="fa-solid fa-futbol text-xl sm:text-2xl"></i>
                     </div>
                     <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 counter" data-target="18">18+</p>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Ekstrakurikuler & Minat</p>
+                        <p id="stat-val-3" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="18">18+</p>
+                        <p id="stat-lbl-3" class="text-xs sm:text-sm text-slate-500 font-medium">Ekstrakurikuler & Minat</p>
                     </div>
                 </div>
 
@@ -353,15 +351,15 @@
                         <i class="fa-solid fa-trophy text-xl sm:text-2xl"></i>
                     </div>
                     <div>
-                        <p class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 counter" data-target="120">120+</p>
-                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Prestasi Akademik & Seni</p>
+                        <p id="stat-val-4" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="120">120+</p>
+                        <p id="stat-lbl-4" class="text-xs sm:text-sm text-slate-500 font-medium">Prestasi Akademik & Seni</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. Profil Yayasan & Visi Misi -->
+    <!-- Profil Yayasan & Visi Misi -->
     <section id="profil" class="py-20 sm:py-24 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -465,7 +463,7 @@
         </div>
     </section>
 
-    <!-- 4. Unit Sekolah (MTs Miftahun Najah & SMA Islam As-Salsabila) -->
+    <!-- Unit Sekolah (MTs Miftahun Najah & SMA Islam As-Salsabila) -->
     <section id="unit-sekolah" class="py-20 sm:py-24 bg-white border-y border-slate-200/80 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
@@ -483,13 +481,13 @@
 
                 <!-- Interactive Filter/Tab Switcher -->
                 <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl mt-8 border border-slate-200">
-                    <button id="tab-all" onclick="selectSchoolUnit('all')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-800 text-white shadow">
+                    <button id="tab-all" onclick="selectSchoolUnit('all')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-800 text-white shadow cursor-pointer">
                         Bandingkan Semua
                     </button>
-                    <button id="tab-mts" onclick="selectSchoolUnit('mts')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-emerald-900">
+                    <button id="tab-mts" onclick="selectSchoolUnit('mts')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-emerald-900 cursor-pointer">
                         MTs Miftahun Najah
                     </button>
-                    <button id="tab-sma" onclick="selectSchoolUnit('sma')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-emerald-900">
+                    <button id="tab-sma" onclick="selectSchoolUnit('sma')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-emerald-900 cursor-pointer">
                         SMA Islam As-Salsabila
                     </button>
                 </div>
@@ -500,9 +498,8 @@
                 
                 <!-- CARD 1: MTs Miftahun Najah -->
                 <div id="card-mts" class="bg-slate-50 rounded-3xl border-2 border-emerald-700/20 hover:border-emerald-600 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-                    <!-- Banner Header -->
                     <div class="relative h-56 bg-emerald-900 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" 
+                        <img id="mts-card-image" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" 
                              onerror="this.src='https://placehold.co/800x450/047857/ffffff?text=MTs+Miftahun+Najah'"
                              alt="MTs Miftahun Najah" 
                              class="w-full h-full object-cover opacity-85">
@@ -525,14 +522,12 @@
                         </div>
                     </div>
 
-                    <!-- Card Body -->
                     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                         <div class="space-y-5">
                             <p id="mts-card-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
                                 MTs Miftahun Najah membekali siswa usia remaja awal dengan pondasi aqidah yang kokoh, kemampuan membaca & menghafal Al-Qur'an, serta penguasaan mata pelajaran umum dan teknologi informasi.
                             </p>
 
-                            <!-- Highlights -->
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
                                     <span class="text-xs text-slate-400 block">Kepala Madrasah</span>
@@ -544,7 +539,6 @@
                                 </div>
                             </div>
 
-                            <!-- Key Features List -->
                             <div>
                                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Fokus & Fasilitas Utama:</h4>
                                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
@@ -556,7 +550,6 @@
                             </div>
                         </div>
 
-                        <!-- Action Buttons -->
                         <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
                             <button onclick="openSchoolModal('mts')" class="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border-2 border-emerald-700 font-bold py-3 px-4 rounded-xl transition cursor-pointer">
                                 <i class="fa-solid fa-circle-info"></i>
@@ -572,9 +565,8 @@
 
                 <!-- CARD 2: SMA Islam As-Salsabila -->
                 <div id="card-sma" class="bg-slate-50 rounded-3xl border-2 border-amber-500/30 hover:border-amber-500 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-                    <!-- Banner Header -->
                     <div class="relative h-56 bg-emerald-950 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" 
+                        <img id="sma-card-image" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" 
                              onerror="this.src='https://placehold.co/800x450/064e3b/fbbf24?text=SMA+Islam+As-Salsabila'"
                              alt="SMA Islam As-Salsabila" 
                              class="w-full h-full object-cover opacity-85">
@@ -597,14 +589,12 @@
                         </div>
                     </div>
 
-                    <!-- Card Body -->
                     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                         <div class="space-y-5">
                             <p id="sma-card-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
                                 SMA Islam As-Salsabila mempersiapkan generasi muda Muslim yang berpikir kritis, menguasai sains dan sosial, cakap berbahasa asing, serta siap melangkah ke Perguruan Tinggi Negeri/Swasta maupun dunia kerja.
                             </p>
 
-                            <!-- Highlights -->
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
                                     <span class="text-xs text-slate-400 block">Kepala Sekolah</span>
@@ -616,7 +606,6 @@
                                 </div>
                             </div>
 
-                            <!-- Key Features List -->
                             <div>
                                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Fokus & Fasilitas Utama:</h4>
                                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
@@ -628,7 +617,6 @@
                             </div>
                         </div>
 
-                        <!-- Action Buttons -->
                         <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
                             <button onclick="openSchoolModal('sma')" class="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-emerald-900 border-2 border-amber-500 font-bold py-3 px-4 rounded-xl transition cursor-pointer">
                                 <i class="fa-solid fa-circle-info text-amber-600"></i>
@@ -646,7 +634,7 @@
         </div>
     </section>
 
-    <!-- 4b. Program Unggulan Yayasan -->
+    <!-- Program Unggulan Yayasan -->
     <section id="program" class="py-20 bg-slate-50 islamic-light-pattern">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
@@ -663,7 +651,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Item 1 -->
                 <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-book-open-reader"></i>
@@ -674,7 +661,6 @@
                     </p>
                 </div>
 
-                <!-- Item 2 -->
                 <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-mosque"></i>
@@ -685,7 +671,6 @@
                     </p>
                 </div>
 
-                <!-- Item 3 -->
                 <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-laptop-code"></i>
@@ -696,7 +681,6 @@
                     </p>
                 </div>
 
-                <!-- Item 4 -->
                 <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-language"></i>
@@ -707,7 +691,6 @@
                     </p>
                 </div>
 
-                <!-- Item 5 -->
                 <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-people-group"></i>
@@ -718,7 +701,6 @@
                     </p>
                 </div>
 
-                <!-- Item 6 -->
                 <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
                     <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
                         <i class="fa-solid fa-graduation-cap"></i>
@@ -732,7 +714,7 @@
         </div>
     </section>
 
-    <!-- 6. Berita, Pengumuman & Agenda Yayasan -->
+    <!-- Berita, Pengumuman & Agenda Yayasan -->
     <section id="berita" class="py-20 bg-white border-t border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
@@ -763,10 +745,8 @@
                 </div>
             </div>
 
-            <!-- News Grid (Rendered dynamically via JS) -->
-            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Populated by JavaScript -->
-            </div>
+            <!-- News Grid -->
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
 
             <!-- Upcoming Agenda Strip -->
             <div class="mt-12 bg-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
@@ -824,13 +804,13 @@
         </div>
     </section>
 
-    <!-- 7. Formulir Simulasi PPDB Online Interaktif -->
+    <!-- Formulir Simulasi PPDB Online Interaktif -->
     <section id="ppdb" class="py-20 sm:py-24 islamic-pattern relative overflow-hidden">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-12 text-white">
                 <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
                     <i class="fa-solid fa-user-graduate"></i>
-                    <span>Penerimaan Peserta Didik Baru 2026/2027</span>
+                    <span id="ppdb-section-badge-text">Penerimaan Siswa Baru 2026/2027</span>
                 </span>
                 <h2 class="font-display text-3xl sm:text-4xl font-extrabold">
                     Formulir Pendaftaran Online (PPDB)
@@ -890,9 +870,7 @@
 
                 <!-- Right Form / Receipt Area -->
                 <div class="lg:col-span-8 p-7 sm:p-10">
-                    <!-- FORM VIEW -->
                     <form id="ppdb-form" class="space-y-5">
-                        <!-- Unit Selection Cards -->
                         <div>
                             <label class="block text-sm font-bold text-slate-800 mb-2.5">
                                 Pilih Unit Sekolah Tujuan <span class="text-red-500">*</span>
@@ -975,7 +953,7 @@
                         </div>
                     </form>
 
-                    <!-- RECEIPT / BUKTI PENDAFTARAN VIEW (Hidden initially) -->
+                    <!-- RECEIPT / BUKTI PENDAFTARAN VIEW -->
                     <div id="ppdb-receipt" class="hidden space-y-6">
                         <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-6 relative">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-200 pb-4 mb-4">
@@ -1048,11 +1026,10 @@
         </div>
     </section>
 
-    <!-- 8. Footer Lengkap & Kontak -->
+    <!-- Footer Lengkap & Kontak -->
     <footer id="kontak" class="bg-emerald-950 text-emerald-100 pt-16 pb-8 border-t border-emerald-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-emerald-900">
-                <!-- Col 1: Brand & Deskripsi -->
                 <div class="lg:col-span-4 space-y-4">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-xl bg-emerald-800 border border-amber-400/40 flex items-center justify-center text-amber-400">
@@ -1074,7 +1051,6 @@
                     </div>
                 </div>
 
-                <!-- Col 2: Unit Sekolah -->
                 <div class="lg:col-span-3 space-y-4">
                     <h4 class="font-display font-bold text-white text-base">Unit Pendidikan</h4>
                     <ul class="space-y-3 text-sm">
@@ -1098,7 +1074,6 @@
                     </ul>
                 </div>
 
-                <!-- Col 3: Tautan Cepat -->
                 <div class="lg:col-span-2 space-y-4">
                     <h4 class="font-display font-bold text-white text-base">Tautan Cepat</h4>
                     <ul class="space-y-2.5 text-sm text-emerald-200/90">
@@ -1110,7 +1085,6 @@
                     </ul>
                 </div>
 
-                <!-- Col 4: Alamat & Kontak -->
                 <div class="lg:col-span-3 space-y-4">
                     <h4 class="font-display font-bold text-white text-base">Kontak & Lokasi</h4>
                     <ul class="space-y-3 text-sm text-emerald-200/90">
@@ -1136,7 +1110,6 @@
                 </div>
             </div>
 
-            <!-- Copyright -->
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-emerald-400">
                 <p>&copy; 2026 <span id="footer-yayasan-name">Yayasan Pendidikan Islam (YPI) Miftahun Najah</span>. Hak Cipta Dilindungi.</p>
                 <div class="flex items-center gap-4">
@@ -1162,8 +1135,7 @@
 
     <!-- MODAL DETAIL UNIT SEKOLAH -->
     <div id="school-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
-            <!-- Modal Header -->
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
             <div id="modal-header-bg" class="p-6 sm:p-8 bg-emerald-900 text-white relative">
                 <button onclick="closeSchoolModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
                     <i class="fa-solid fa-xmark"></i>
@@ -1179,7 +1151,6 @@
                 </p>
             </div>
 
-            <!-- Modal Body -->
             <div class="p-6 sm:p-8 space-y-6">
                 <div>
                     <h4 class="font-bold text-slate-900 text-base mb-2">Profil Singkat</h4>
@@ -1214,9 +1185,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL LOGIN ADMIN                                                     -->
-    <!-- ===================================================================== -->
+    <!-- MODAL LOGIN ADMIN -->
     <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
             <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 p-6 text-white relative">
@@ -1256,14 +1225,11 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- DASHBOARD / PANEL ADMIN (FULLSCREEN RESPONSIVE MODAL)                 -->
-    <!-- ===================================================================== -->
+    <!-- DASHBOARD / PANEL ADMIN -->
     <div id="admin-dashboard-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm overflow-y-auto">
         <div class="min-h-screen sm:p-4 md:p-6 flex items-center justify-center">
             <div class="bg-slate-50 w-full max-w-6xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col min-h-screen sm:min-h-[85vh]">
                 
-                <!-- Top Admin Bar -->
                 <div class="bg-emerald-950 text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-emerald-800">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-bold text-lg">
@@ -1289,13 +1255,11 @@
                     </div>
                 </div>
 
-                <!-- Admin Toast Notification -->
                 <div id="admin-toast" class="hidden bg-emerald-600 text-white px-6 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between">
                     <span id="admin-toast-msg"><i class="fa-solid fa-circle-check mr-2"></i> Perubahan berhasil disimpan!</span>
                     <button onclick="document.getElementById('admin-toast').classList.add('hidden')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                 </div>
 
-                <!-- Navigation Tabs (Scrollable on Mobile) -->
                 <div class="bg-white border-b border-slate-200 px-4 sm:px-8 flex overflow-x-auto gap-1 sm:gap-2 shrink-0">
                     <button onclick="switchAdminTab('identitas')" id="admin-tab-btn-identitas" class="admin-tab-btn whitespace-nowrap px-4 py-3.5 text-xs sm:text-sm font-bold border-b-2 border-emerald-700 text-emerald-800 flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-building-columns"></i>
@@ -1320,14 +1284,13 @@
                     </button>
                 </div>
 
-                <!-- Tab Content Container -->
                 <div class="p-5 sm:p-8 flex-1 overflow-y-auto space-y-6">
 
                     <!-- TAB 1: IDENTITAS & KONTAK YAYASAN -->
                     <div id="admin-panel-identitas" class="admin-panel space-y-6">
                         <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Pengaturan Identitas, Sambutan & Kontak</h3>
-                            <p class="text-xs text-slate-500 mb-5">Perubahan di sini langsung memperbarui halaman depan, bagian profil, footer, dan tujuan WhatsApp PPDB.</p>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">Pengaturan Identitas, Foto, Sambutan & Kontak</h3>
+                            <p class="text-xs text-slate-500 mb-5">Perubahan di sini langsung memperbarui halaman depan, foto utama, statistik, bagian profil, footer, dan tujuan WhatsApp PPDB.</p>
                             
                             <form id="admin-identitas-form" class="space-y-4">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1346,6 +1309,10 @@
                                         <i class="fa-solid fa-bullhorn mr-1"></i> Teks Pengumuman PPDB (Banner Atas & Agenda)
                                     </label>
                                     <input type="text" id="admin-ppdb-announcement-input" placeholder="PPDB Tahun Ajaran 2026/2027 Telah Dibuka!" class="w-full px-4 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-slate-800 focus:border-emerald-600 outline-none">
+                                    <label for="cfg-ppdb-badge" class="block text-xs font-bold uppercase text-amber-900 mt-3 mb-1">
+                                        <i class="fa-solid fa-tag mr-1"></i> Label Badge Formulir PPDB
+                                    </label>
+                                    <input type="text" id="cfg-ppdb-badge" placeholder="Penerimaan Siswa Baru 2026/2027" class="w-full px-4 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-slate-800 focus:border-emerald-600 outline-none">
                                 </div>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1369,7 +1336,7 @@
                                         <i class="fa-solid fa-image mr-1 text-emerald-700"></i> URL Foto Utama (Hero Section)
                                     </label>
                                     <input type="url" id="cfg-hero-image" placeholder="https://contoh.com/foto-sekolah.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
-                                    <p class="text-[11px] text-slate-400 mt-1">Gunakan tautan langsung gambar (HTTPS) atau biarkan bawaan. Jika gambar gagal dimuat, sistem otomatis menampilkan gambar cadangan.</p>
+                                    <p class="text-[11px] text-slate-400 mt-1">Tempelkan tautan langsung gambar (HTTPS) atau file gambar yang sudah diunggah ke repository GitHub Anda.</p>
                                 </div>
 
                                 <div class="border-t border-slate-200 pt-4 mt-4">
@@ -1390,6 +1357,32 @@
                                     </div>
                                 </div>
 
+                                <div class="border-t border-slate-200 pt-4 mt-4">
+                                    <h4 class="font-bold text-sm text-emerald-900 mb-3"><i class="fa-solid fa-chart-simple mr-1.5 text-amber-600"></i> Statistik Singkat (Angka & Label)</h4>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 1</label>
+                                            <input type="text" id="cfg-stat-val-1" required placeholder="850+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
+                                            <input type="text" id="cfg-stat-lbl-1" required placeholder="Peserta Didik Aktif" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
+                                        </div>
+                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 2</label>
+                                            <input type="text" id="cfg-stat-val-2" required placeholder="65+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
+                                            <input type="text" id="cfg-stat-lbl-2" required placeholder="Guru & Asatidz Kompeten" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
+                                        </div>
+                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 3</label>
+                                            <input type="text" id="cfg-stat-val-3" required placeholder="18+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
+                                            <input type="text" id="cfg-stat-lbl-3" required placeholder="Ekstrakurikuler & Minat" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
+                                        </div>
+                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 4</label>
+                                            <input type="text" id="cfg-stat-val-4" required placeholder="120+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
+                                            <input type="text" id="cfg-stat-lbl-4" required placeholder="Prestasi Akademik & Seni" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="pt-2 flex justify-end">
                                     <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
                                         <i class="fa-solid fa-floppy-disk"></i>
@@ -1403,7 +1396,6 @@
                     <!-- TAB 2: KELOLA BERITA & AGENDA -->
                     <div id="admin-panel-berita" class="admin-panel hidden space-y-6">
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                            <!-- Form Tambah / Edit Berita -->
                             <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
                                 <h3 id="news-form-title" class="font-display font-bold text-lg text-slate-900 mb-4">Tambah Berita / Pengumuman</h3>
                                 <form id="admin-news-form" class="space-y-3.5">
@@ -1445,15 +1437,12 @@
                                 </form>
                             </div>
 
-                            <!-- Daftar Berita Aktif -->
                             <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                                 <div class="flex items-center justify-between mb-4">
                                     <h3 class="font-display font-bold text-lg text-slate-900">Daftar Berita Terpublikasi</h3>
                                     <span id="admin-news-count" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">0 Berita</span>
                                 </div>
-                                <div id="admin-news-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
-                                    <!-- Diisi otomatis via JS -->
-                                </div>
+                                <div id="admin-news-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
                             </div>
                         </div>
                     </div>
@@ -1467,7 +1456,7 @@
                                     <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold"><i class="fa-solid fa-book-quran"></i></span>
                                     <div>
                                         <h3 class="font-display font-bold text-base text-emerald-950">1. MTs Miftahun Najah</h3>
-                                        <p class="text-xs text-slate-500">Edit profil, kepala madrasah, kuota & program</p>
+                                        <p class="text-xs text-slate-500">Edit foto, profil, kepala madrasah, kuota & program</p>
                                     </div>
                                 </div>
                                 <form id="admin-mts-form" class="space-y-3.5">
@@ -1511,7 +1500,7 @@
                                     <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold"><i class="fa-solid fa-graduation-cap"></i></span>
                                     <div>
                                         <h3 class="font-display font-bold text-base text-emerald-950">2. SMA Islam As-Salsabila</h3>
-                                        <p class="text-xs text-slate-500">Edit profil, kepala sekolah, kuota & program</p>
+                                        <p class="text-xs text-slate-500">Edit foto, profil, kepala sekolah, kuota & program</p>
                                     </div>
                                 </div>
                                 <form id="admin-sma-form" class="space-y-3.5">
@@ -1585,9 +1574,7 @@
                                             <th class="p-3.5 font-bold text-center">Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="admin-ppdb-tbody" class="divide-y divide-slate-200">
-                                        <!-- Diisi via JS -->
-                                    </tbody>
+                                    <tbody id="admin-ppdb-tbody" class="divide-y divide-slate-200"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -1596,7 +1583,6 @@
                     <!-- TAB 5: BACKUP, RESTORE & KEAMANAN -->
                     <div id="admin-panel-backup" class="admin-panel hidden space-y-6">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Simpan Permanen & Backup JSON -->
                             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
@@ -1610,7 +1596,7 @@
 
                                 <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl text-xs text-emerald-900 space-y-2">
                                     <p class="font-bold"><i class="fa-solid fa-star text-amber-500 mr-1"></i> Rekomendasi Terbaik:</p>
-                                    <p>Klik tombol <strong>Download File HTML Terupdate</strong> di bawah untuk menghasilkan file <code>ypi-miftahun-najah-terbaru.html</code> yang sudah memuat seluruh berita, profil, dan pengaturan terbaru Anda secara permanen.</p>
+                                    <p>Klik tombol <strong>Download File HTML Terupdate</strong> di bawah untuk menghasilkan file <code>ypi-miftahun-najah-terupdate.html</code> yang sudah memuat seluruh berita, foto, profil, dan pengaturan terbaru Anda secara permanen.</p>
                                     <button onclick="downloadUpdatedHTML()" class="w-full mt-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition cursor-pointer">
                                         <i class="fa-solid fa-file-code"></i>
                                         <span>Download File HTML Terupdate</span>
@@ -1631,7 +1617,6 @@
                                 </div>
                             </div>
 
-                            <!-- Keamanan Password & Reset -->
                             <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
                                 <div>
                                     <h3 class="font-display font-bold text-base text-slate-900 mb-1">Ubah Password Admin</h3>
@@ -1667,11 +1652,13 @@
         // =========================================================================
         const STORAGE_KEY = 'ypi_miftahun_najah_cms_v1';
         const SESSION_KEY = 'ypi_admin_logged_in';
+        const ANNOUNCEMENT_STORAGE_KEY = 'ypi_mn_ppdb_announcement_2026';
 
         const defaultSiteState = {
             adminPassword: 'admin123',
             identitas: {
                 yayasan: 'Yayasan Pendidikan Islam (YPI) Miftahun Najah',
+                ppdbBadge: 'Penerimaan Siswa Baru 2026/2027',
                 wa: '0812-3456-7890',
                 email: 'info@ypimiftahunnajah.sch.id',
                 alamat: 'Komplek Pendidikan YPI Miftahun Najah, Kec. Sindang Jaya, Kab. Tangerang, Banten 15560',
@@ -1681,6 +1668,12 @@
                 sambutanJabatan: 'Ketua YPI Miftahun Najah',
                 sambutanTeks: 'Kami berkomitmen menghadirkan lingkungan belajar yang amanah, mendidik dengan keteladanan, serta menyiapkan putra-putri Bapak/Ibu menjadi generasi yang cerdas akalnya dan mulia akhlaknya.'
             },
+            stats: [
+                { value: '850+', label: 'Peserta Didik Aktif' },
+                { value: '65+', label: 'Guru & Asatidz Kompeten' },
+                { value: '18+', label: 'Ekstrakurikuler & Minat' },
+                { value: '120+', label: 'Prestasi Akademik & Seni' }
+            ],
             schools: {
                 mts: {
                     badge: 'Jenjang SMP / MTs • Kementerian Agama',
@@ -1789,31 +1782,41 @@
             ]
         };
 
-        // /* BAKED_DATA_MARKER */
         let bakedSiteState = null;
+
+        function mergeWithDefaults(rawObj) {
+            const safeRaw = (rawObj && typeof rawObj === 'object') ? rawObj : {};
+            const mergedStats = defaultSiteState.stats.map((defStat, i) => ({
+                ...defStat,
+                ...(Array.isArray(safeRaw.stats) && safeRaw.stats[i] ? safeRaw.stats[i] : {})
+            }));
+            return {
+                ...defaultSiteState,
+                ...safeRaw,
+                identitas: { ...defaultSiteState.identitas, ...(safeRaw.identitas || {}) },
+                stats: mergedStats,
+                schools: {
+                    mts: { ...defaultSiteState.schools.mts, ...(safeRaw.schools?.mts || {}) },
+                    sma: { ...defaultSiteState.schools.sma, ...(safeRaw.schools?.sma || {}) }
+                },
+                news: Array.isArray(safeRaw.news) ? safeRaw.news : defaultSiteState.news,
+                ppdbSubmissions: Array.isArray(safeRaw.ppdbSubmissions) ? safeRaw.ppdbSubmissions : defaultSiteState.ppdbSubmissions
+            };
+        }
 
         function loadSiteState() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
-                    const parsed = JSON.parse(saved);
-                    return {
-                        ...defaultSiteState,
-                        ...parsed,
-                        identitas: { ...defaultSiteState.identitas, ...(parsed.identitas || {}) },
-                        schools: {
-                            mts: { ...defaultSiteState.schools.mts, ...(parsed.schools?.mts || {}) },
-                            sma: { ...defaultSiteState.schools.sma, ...(parsed.schools?.sma || {}) }
-                        }
-                    };
+                    return mergeWithDefaults(JSON.parse(saved));
                 }
             } catch (e) {
                 console.error('Gagal memuat data lokal:', e);
             }
             if (bakedSiteState) {
-                return bakedSiteState;
+                return mergeWithDefaults(bakedSiteState);
             }
-            return JSON.parse(JSON.stringify(defaultSiteState));
+            return mergeWithDefaults(defaultSiteState);
         }
 
         let siteState = loadSiteState();
@@ -1841,14 +1844,14 @@
             const id = siteState.identitas;
             const waIntl = formatWAInternational(id.wa);
 
-            // Update Identitas & Kontak di Halaman Publik
+            const ppdbBadgeEl = document.getElementById('ppdb-section-badge-text');
+            if (ppdbBadgeEl) ppdbBadgeEl.textContent = id.ppdbBadge || 'Penerimaan Siswa Baru 2026/2027';
+
             const heroDescEl = document.getElementById('hero-desc-text');
             if (heroDescEl) heroDescEl.textContent = id.heroDesc;
 
-            const heroImgEl = document.querySelector('#beranda img');
-            if (heroImgEl && id.heroImage) {
-                heroImgEl.src = id.heroImage;
-            }
+            const heroImgEl = document.getElementById('hero-main-image');
+            if (heroImgEl && id.heroImage) heroImgEl.src = id.heroImage;
 
             const sambNama = document.getElementById('sambutan-nama');
             if (sambNama) sambNama.textContent = id.sambutanNama;
@@ -1856,6 +1859,20 @@
             if (sambJab) sambJab.textContent = id.sambutanJabatan;
             const sambTeks = document.getElementById('sambutan-teks');
             if (sambTeks) sambTeks.textContent = `"${id.sambutanTeks}"`;
+
+            const statsArr = Array.isArray(siteState.stats) ? siteState.stats : defaultSiteState.stats;
+            statsArr.slice(0, 4).forEach((st, idx) => {
+                const valEl = document.getElementById(`stat-val-${idx + 1}`);
+                const lblEl = document.getElementById(`stat-lbl-${idx + 1}`);
+                if (valEl && st.value !== undefined) {
+                    valEl.textContent = st.value;
+                    const numericOnly = String(st.value).replace(/\D/g, '');
+                    if (numericOnly) valEl.setAttribute('data-target', numericOnly);
+                }
+                if (lblEl && st.label !== undefined) {
+                    lblEl.textContent = st.label;
+                }
+            });
 
             const ppdbWa = document.getElementById('ppdb-sidebar-wa');
             if (ppdbWa) ppdbWa.textContent = id.wa;
@@ -1876,56 +1893,55 @@
                 floatWa.href = `https://wa.me/${waIntl}?text=${encodeURIComponent("Assalamu'alaikum Admin YPI Miftahun Najah, saya ingin bertanya informasi sekolah dan PPDB.")}`;
             }
 
-            // Update Kartu Unit Sekolah
             const mts = siteState.schools.mts;
-            const mtsImgEl = document.querySelector('#card-mts img');
+            const mtsImgEl = document.getElementById('mts-card-image');
             if (mtsImgEl && mts.image) mtsImgEl.src = mts.image;
             document.getElementById('mts-card-desc').textContent = mts.desc;
             document.getElementById('mts-card-kepsek').textContent = mts.kepsek;
             document.getElementById('mts-card-kuota').textContent = mts.kuota;
 
             const sma = siteState.schools.sma;
-            const smaImgEl = document.querySelector('#card-sma img');
+            const smaImgEl = document.getElementById('sma-card-image');
             if (smaImgEl && sma.image) smaImgEl.src = sma.image;
             document.getElementById('sma-card-desc').textContent = sma.desc;
             document.getElementById('sma-card-kepsek').textContent = sma.kepsek;
             document.getElementById('sma-card-kuota').textContent = sma.kuota;
 
-            // Update Berita
             renderNews(currentNewsFilter);
         }
 
-        // 1. Mobile Menu Toggle
+        // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIcon = document.getElementById('menu-icon');
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
-        mobileMenuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            if (isHidden) {
-                mobileMenu.classList.remove('hidden');
-                menuIcon.classList.replace('fa-bars', 'fa-xmark');
-            } else {
-                mobileMenu.classList.add('hidden');
-                menuIcon.classList.replace('fa-xmark', 'fa-bars');
-            }
-        });
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    if (menuIcon) menuIcon.classList.replace('fa-bars', 'fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    if (menuIcon) menuIcon.classList.replace('fa-xmark', 'fa-bars');
+                }
+            });
+        }
 
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+                if (menuIcon) menuIcon.classList.replace('fa-xmark', 'fa-bars');
             });
         });
 
-        // 2. Unit Sekolah Interactive Tab Filter
+        // Unit Sekolah Tab Filter
         function selectSchoolUnit(unit) {
             const cardMts = document.getElementById('card-mts');
             const cardSma = document.getElementById('card-sma');
             const container = document.getElementById('schools-container');
 
-            // Reset tab styles
             document.querySelectorAll('.unit-tab').forEach(btn => {
                 btn.classList.remove('bg-emerald-800', 'text-white', 'shadow');
                 btn.classList.add('text-slate-600');
@@ -1955,7 +1971,7 @@
             }
         }
 
-        // 3. Data & Modal Detail Sekolah
+        // Modal Detail Sekolah
         function openSchoolModal(key) {
             const data = siteState.schools[key];
             if (!data) return;
@@ -1972,28 +1988,36 @@
             facList.innerHTML = data.facilities.map(item => `<li class="flex items-start gap-2"><i class="fa-solid fa-star text-amber-500 mt-1 text-xs"></i><span>${item}</span></li>`).join('');
 
             const regBtn = document.getElementById('modal-register-btn');
-            regBtn.onclick = () => {
-                closeSchoolModal();
-                selectPPDBUnit(data.ppdbValue);
-            };
+            if (regBtn) {
+                regBtn.onclick = () => {
+                    closeSchoolModal();
+                    selectPPDBUnit(data.ppdbValue);
+                };
+            }
 
             const modal = document.getElementById('school-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
         }
 
         function closeSchoolModal() {
             const modal = document.getElementById('school-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
-        // Close modal on outside click
-        document.getElementById('school-modal').addEventListener('click', function(e) {
-            if (e.target === this) closeSchoolModal();
-        });
+        const schoolModalEl = document.getElementById('school-modal');
+        if (schoolModalEl) {
+            schoolModalEl.addEventListener('click', function(e) {
+                if (e.target === this) closeSchoolModal();
+            });
+        }
 
-        // 4. Berita & Pengumuman dengan Filter Kategori
+        // Berita & Filter
         let currentNewsFilter = 'Semua';
 
         function getCategoryBadgeColor(cat) {
@@ -2061,10 +2085,7 @@
             renderNews(category);
         }
 
-        // Initial news render
-        renderNews('Semua');
-
-        // 5. PPDB Interactive Form & Receipt Generator
+        // PPDB Interactive Form & Receipt
         function selectPPDBUnit(unitName) {
             const radios = document.querySelectorAll('input[name="unit_sekolah"]');
             radios.forEach(radio => {
@@ -2081,79 +2102,82 @@
 
         let lastReceiptPlainText = '';
 
-        document.getElementById('ppdb-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            try {
-                const selectedUnitRadio = document.querySelector('input[name="unit_sekolah"]:checked');
-                const unit = selectedUnitRadio ? selectedUnitRadio.value : 'MTs Miftahun Najah';
-                const nama = document.getElementById('nama_siswa').value.trim();
-                const nisn = document.getElementById('nisn').value.trim() || '-';
-                const jk = document.getElementById('jenis_kelamin').value;
-                const asal = document.getElementById('asal_sekolah').value.trim();
-                const ortu = document.getElementById('nama_ortu').value.trim();
-                const wa = document.getElementById('no_wa').value.trim();
-                const alamat = document.getElementById('alamat').value.trim();
+        const ppdbFormEl = document.getElementById('ppdb-form');
+        if (ppdbFormEl) {
+            ppdbFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                try {
+                    const selectedUnitRadio = document.querySelector('input[name="unit_sekolah"]:checked');
+                    const unit = selectedUnitRadio ? selectedUnitRadio.value : 'MTs Miftahun Najah';
+                    const nama = document.getElementById('nama_siswa').value.trim();
+                    const nisn = document.getElementById('nisn').value.trim() || '-';
+                    const jk = document.getElementById('jenis_kelamin').value;
+                    const asal = document.getElementById('asal_sekolah').value.trim();
+                    const ortu = document.getElementById('nama_ortu').value.trim();
+                    const wa = document.getElementById('no_wa').value.trim();
+                    const alamat = document.getElementById('alamat').value.trim();
 
-                const prefix = unit.includes('MTs') ? 'MTS' : 'SMA';
-                const randNum = Math.floor(1000 + Math.random() * 9000);
-                const regId = `PPDB-${prefix}-2026-${randNum}`;
-                const nowDate = new Date().toLocaleDateString('id-ID', {
-                    day: '2-digit',
-                    month: 'long',
-                    year: 'numeric'
-                });
+                    const prefix = unit.includes('MTs') ? 'MTS' : 'SMA';
+                    const randNum = Math.floor(1000 + Math.random() * 9000);
+                    const regId = `PPDB-${prefix}-2026-${randNum}`;
+                    const nowDate = new Date().toLocaleDateString('id-ID', {
+                        day: '2-digit',
+                        month: 'long',
+                        year: 'numeric'
+                    });
 
-                const submission = {
-                    regId,
-                    unit,
-                    nama,
-                    nisn,
-                    jk,
-                    asal,
-                    ortu,
-                    wa,
-                    alamat,
-                    date: nowDate,
-                    status: 'Menunggu'
-                };
+                    const submission = {
+                        regId,
+                        unit,
+                        nama,
+                        nisn,
+                        jk,
+                        asal,
+                        ortu,
+                        wa,
+                        alamat,
+                        date: nowDate,
+                        status: 'Menunggu'
+                    };
 
-                siteState.ppdbSubmissions.unshift(submission);
-                saveSiteState();
-                renderAdminPPDBTable();
+                    siteState.ppdbSubmissions.unshift(submission);
+                    saveSiteState();
+                    renderAdminPPDBTable();
 
-                document.getElementById('rec-id').textContent = regId;
-                document.getElementById('rec-unit').textContent = unit;
-                document.getElementById('rec-date').textContent = nowDate;
-                document.getElementById('rec-nama').textContent = nama;
-                document.getElementById('rec-jk-nisn').textContent = `${jk} / NISN: ${nisn}`;
-                document.getElementById('rec-asal').textContent = asal;
-                document.getElementById('rec-ortu').textContent = `${ortu} (${wa})`;
-                document.getElementById('rec-alamat').textContent = alamat;
+                    document.getElementById('rec-id').textContent = regId;
+                    document.getElementById('rec-unit').textContent = unit;
+                    document.getElementById('rec-date').textContent = nowDate;
+                    document.getElementById('rec-nama').textContent = nama;
+                    document.getElementById('rec-jk-nisn').textContent = `${jk} / NISN: ${nisn}`;
+                    document.getElementById('rec-asal').textContent = asal;
+                    document.getElementById('rec-ortu').textContent = `${ortu} (${wa})`;
+                    document.getElementById('rec-alamat').textContent = alamat;
 
-                lastReceiptPlainText = [
-                    `BUKTI PENDAFTARAN PPDB - ${siteState.identitas.yayasan.toUpperCase()}`,
-                    `No. Registrasi : ${regId}`,
-                    `Unit Tujuan    : ${unit}`,
-                    `Tanggal Daftar : ${nowDate}`,
-                    `Nama Siswa     : ${nama}`,
-                    `JK / NISN      : ${jk} / ${nisn}`,
-                    `Asal Sekolah   : ${asal}`,
-                    `Orang Tua / WA : ${ortu} (${wa})`,
-                    `Alamat         : ${alamat}`
-                ].join('\n');
+                    lastReceiptPlainText = [
+                        `BUKTI PENDAFTARAN PPDB - ${siteState.identitas.yayasan.toUpperCase()}`,
+                        `No. Registrasi : ${regId}`,
+                        `Unit Tujuan    : ${unit}`,
+                        `Tanggal Daftar : ${nowDate}`,
+                        `Nama Siswa     : ${nama}`,
+                        `JK / NISN      : ${jk} / ${nisn}`,
+                        `Asal Sekolah   : ${asal}`,
+                        `Orang Tua / WA : ${ortu} (${wa})`,
+                        `Alamat         : ${alamat}`
+                    ].join('\n');
 
-                const waIntl = formatWAInternational(siteState.identitas.wa);
-                const waMessage = encodeURIComponent(
-                    `Assalamu'alaikum Panitia PPDB ${siteState.identitas.yayasan}, saya ingin konfirmasi pendaftaran:\n\n` + lastReceiptPlainText
-                );
-                document.getElementById('wa-confirm-link').href = `https://wa.me/${waIntl}?text=${waMessage}`;
+                    const waIntl = formatWAInternational(siteState.identitas.wa);
+                    const waMessage = encodeURIComponent(
+                        `Assalamu'alaikum Panitia PPDB ${siteState.identitas.yayasan}, saya ingin konfirmasi pendaftaran:\n\n` + lastReceiptPlainText
+                    );
+                    document.getElementById('wa-confirm-link').href = `https://wa.me/${waIntl}?text=${waMessage}`;
 
-                document.getElementById('ppdb-form').classList.add('hidden');
-                document.getElementById('ppdb-receipt').classList.remove('hidden');
-            } catch (err) {
-                console.error('Terjadi kesalahan saat memproses PPDB:', err);
-            }
-        });
+                    ppdbFormEl.classList.add('hidden');
+                    document.getElementById('ppdb-receipt').classList.remove('hidden');
+                } catch (err) {
+                    console.error('Terjadi kesalahan saat memproses PPDB:', err);
+                }
+            });
+        }
 
         function copyReceiptText() {
             if (!lastReceiptPlainText) return;
@@ -2189,9 +2213,7 @@
             document.getElementById('ppdb-form').classList.remove('hidden');
         }
 
-        // 6. Pengumuman PPDB Dapat Diedit (Panel Admin / Kode HTML)
-        const ANNOUNCEMENT_STORAGE_KEY = 'ypi_mn_ppdb_announcement_2026';
-
+        // Pengumuman PPDB
         function setPPDBAnnouncement(text, saveToStorage = true) {
             const cleanText = (text || '').trim() || 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!';
             const topTextEl = document.getElementById('ppdb-announcement-text');
@@ -2224,7 +2246,7 @@
             }
         }
 
-        // 7. Sistem Panel Admin Lengkap
+        // Panel Admin
         function showAdminToast(message) {
             const toast = document.getElementById('admin-toast');
             const msgEl = document.getElementById('admin-toast-msg');
@@ -2276,8 +2298,10 @@
 
         function closeAdminLoginModal() {
             const modal = document.getElementById('admin-login-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
         }
 
         function togglePasswordVisibility() {
@@ -2293,25 +2317,28 @@
             }
         }
 
-        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const inputPass = document.getElementById('admin-password-input').value;
-            const errEl = document.getElementById('admin-login-error');
+        const adminLoginFormEl = document.getElementById('admin-login-form');
+        if (adminLoginFormEl) {
+            adminLoginFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const inputPass = document.getElementById('admin-password-input').value;
+                const errEl = document.getElementById('admin-login-error');
 
-            if (inputPass === siteState.adminPassword) {
-                try {
-                    sessionStorage.setItem(SESSION_KEY, 'true');
-                } catch (err) {
-                    console.warn('Session storage tidak tersedia:', err);
+                if (inputPass === siteState.adminPassword) {
+                    try {
+                        sessionStorage.setItem(SESSION_KEY, 'true');
+                    } catch (err) {
+                        console.warn('Session storage tidak tersedia:', err);
+                    }
+                    if (errEl) errEl.classList.add('hidden');
+                    closeAdminLoginModal();
+                    updateAdminAuthUI();
+                    openAdminDashboard();
+                } else {
+                    if (errEl) errEl.classList.remove('hidden');
                 }
-                if (errEl) errEl.classList.add('hidden');
-                closeAdminLoginModal();
-                updateAdminAuthUI();
-                openAdminDashboard();
-            } else {
-                if (errEl) errEl.classList.remove('hidden');
-            }
-        });
+            });
+        }
 
         function logoutAdmin() {
             try {
@@ -2358,6 +2385,8 @@
         function populateAdminForms() {
             const id = siteState.identitas;
             document.getElementById('cfg-yayasan').value = id.yayasan;
+            const badgeInput = document.getElementById('cfg-ppdb-badge');
+            if (badgeInput) badgeInput.value = id.ppdbBadge || 'Penerimaan Siswa Baru 2026/2027';
             document.getElementById('cfg-wa').value = id.wa;
             document.getElementById('cfg-email').value = id.email;
             document.getElementById('cfg-alamat').value = id.alamat;
@@ -2366,6 +2395,14 @@
             document.getElementById('cfg-sambutan-nama').value = id.sambutanNama;
             document.getElementById('cfg-sambutan-jabatan').value = id.sambutanJabatan;
             document.getElementById('cfg-sambutan-teks').value = id.sambutanTeks;
+
+            const statsArr = Array.isArray(siteState.stats) ? siteState.stats : defaultSiteState.stats;
+            statsArr.slice(0, 4).forEach((st, idx) => {
+                const valInput = document.getElementById(`cfg-stat-val-${idx + 1}`);
+                const lblInput = document.getElementById(`cfg-stat-lbl-${idx + 1}`);
+                if (valInput) valInput.value = st.value || '';
+                if (lblInput) lblInput.value = st.label || '';
+            });
 
             const annTextEl = document.getElementById('ppdb-announcement-text');
             document.getElementById('admin-ppdb-announcement-input').value = annTextEl ? annTextEl.textContent.trim() : 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!';
@@ -2387,60 +2424,69 @@
             document.getElementById('edit-sma-fac').value = (sma.facilities || []).join('\n');
         }
 
-        // Submit Identitas Yayasan
-        document.getElementById('admin-identitas-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const fallbackHero = defaultSiteState.identitas.heroImage;
-            siteState.identitas = {
-                yayasan: document.getElementById('cfg-yayasan').value.trim(),
-                wa: document.getElementById('cfg-wa').value.trim(),
-                email: document.getElementById('cfg-email').value.trim(),
-                alamat: document.getElementById('cfg-alamat').value.trim(),
-                heroDesc: document.getElementById('cfg-hero-desc').value.trim(),
-                heroImage: document.getElementById('cfg-hero-image').value.trim() || fallbackHero,
-                sambutanNama: document.getElementById('cfg-sambutan-nama').value.trim(),
-                sambutanJabatan: document.getElementById('cfg-sambutan-jabatan').value.trim(),
-                sambutanTeks: document.getElementById('cfg-sambutan-teks').value.trim()
-            };
-            const annInput = document.getElementById('admin-ppdb-announcement-input').value.trim();
-            setPPDBAnnouncement(annInput, true);
-            saveSiteState();
-            showAdminToast('Identitas yayasan, kontak, dan pengumuman PPDB berhasil disimpan!');
-        });
-
-        // Submit Berita (Tambah / Edit)
-        document.getElementById('admin-news-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const editId = document.getElementById('edit-news-id').value;
-            const title = document.getElementById('news-input-title').value.trim();
-            const category = document.getElementById('news-input-category').value;
-            const date = document.getElementById('news-input-date').value.trim();
-            const image = document.getElementById('news-input-image').value.trim() || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
-            const excerpt = document.getElementById('news-input-excerpt').value.trim();
-
-            if (editId) {
-                const idx = siteState.news.findIndex(item => String(item.id) === String(editId));
-                if (idx !== -1) {
-                    siteState.news[idx] = { ...siteState.news[idx], title, category, date, image, excerpt };
-                    showAdminToast('Berita berhasil diperbarui!');
-                }
-            } else {
-                const newItem = {
-                    id: Date.now(),
-                    title,
-                    category,
-                    date,
-                    image,
-                    excerpt
+        const adminIdentitasFormEl = document.getElementById('admin-identitas-form');
+        if (adminIdentitasFormEl) {
+            adminIdentitasFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const fallbackHero = defaultSiteState.identitas.heroImage;
+                siteState.identitas = {
+                    yayasan: document.getElementById('cfg-yayasan').value.trim(),
+                    ppdbBadge: (document.getElementById('cfg-ppdb-badge')?.value || '').trim() || 'Penerimaan Siswa Baru 2026/2027',
+                    wa: document.getElementById('cfg-wa').value.trim(),
+                    email: document.getElementById('cfg-email').value.trim(),
+                    alamat: document.getElementById('cfg-alamat').value.trim(),
+                    heroDesc: document.getElementById('cfg-hero-desc').value.trim(),
+                    heroImage: document.getElementById('cfg-hero-image').value.trim() || fallbackHero,
+                    sambutanNama: document.getElementById('cfg-sambutan-nama').value.trim(),
+                    sambutanJabatan: document.getElementById('cfg-sambutan-jabatan').value.trim(),
+                    sambutanTeks: document.getElementById('cfg-sambutan-teks').value.trim()
                 };
-                siteState.news.unshift(newItem);
-                showAdminToast('Berita baru berhasil dipublikasikan!');
-            }
+                siteState.stats = [1, 2, 3, 4].map((num, i) => ({
+                    value: document.getElementById(`cfg-stat-val-${num}`).value.trim() || defaultSiteState.stats[i].value,
+                    label: document.getElementById(`cfg-stat-lbl-${num}`).value.trim() || defaultSiteState.stats[i].label
+                }));
+                const annInput = document.getElementById('admin-ppdb-announcement-input').value.trim();
+                setPPDBAnnouncement(annInput, true);
+                saveSiteState();
+                showAdminToast('Identitas yayasan, foto, statistik, kontak, dan pengumuman PPDB berhasil disimpan!');
+            });
+        }
 
-            saveSiteState();
-            renderAdminNewsList();
-            resetNewsForm();
-        });
+        const adminNewsFormEl = document.getElementById('admin-news-form');
+        if (adminNewsFormEl) {
+            adminNewsFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const editId = document.getElementById('edit-news-id').value;
+                const title = document.getElementById('news-input-title').value.trim();
+                const category = document.getElementById('news-input-category').value;
+                const date = document.getElementById('news-input-date').value.trim();
+                const image = document.getElementById('news-input-image').value.trim() || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
+                const excerpt = document.getElementById('news-input-excerpt').value.trim();
+
+                if (editId) {
+                    const idx = siteState.news.findIndex(item => String(item.id) === String(editId));
+                    if (idx !== -1) {
+                        siteState.news[idx] = { ...siteState.news[idx], title, category, date, image, excerpt };
+                        showAdminToast('Berita berhasil diperbarui!');
+                    }
+                } else {
+                    const newItem = {
+                        id: Date.now(),
+                        title,
+                        category,
+                        date,
+                        image,
+                        excerpt
+                    };
+                    siteState.news.unshift(newItem);
+                    showAdminToast('Berita baru berhasil dipublikasikan!');
+                }
+
+                saveSiteState();
+                renderAdminNewsList();
+                resetNewsForm();
+            });
+        }
 
         function editNewsItem(id) {
             const item = siteState.news.find(n => String(n.id) === String(id));
@@ -2507,32 +2553,36 @@
             `).join('');
         }
 
-        // Submit Profil MTs & SMA
-        document.getElementById('admin-mts-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            siteState.schools.mts.image = document.getElementById('edit-mts-image').value.trim() || defaultSiteState.schools.mts.image;
-            siteState.schools.mts.kepsek = document.getElementById('edit-mts-kepsek').value.trim();
-            siteState.schools.mts.kuota = document.getElementById('edit-mts-kuota').value.trim();
-            siteState.schools.mts.desc = document.getElementById('edit-mts-desc').value.trim();
-            siteState.schools.mts.curriculum = document.getElementById('edit-mts-curr').value.split('\n').map(s => s.trim()).filter(Boolean);
-            siteState.schools.mts.facilities = document.getElementById('edit-mts-fac').value.split('\n').map(s => s.trim()).filter(Boolean);
-            saveSiteState();
-            showAdminToast('Profil MTs Miftahun Najah berhasil disimpan!');
-        });
+        const adminMtsFormEl = document.getElementById('admin-mts-form');
+        if (adminMtsFormEl) {
+            adminMtsFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                siteState.schools.mts.image = document.getElementById('edit-mts-image').value.trim() || defaultSiteState.schools.mts.image;
+                siteState.schools.mts.kepsek = document.getElementById('edit-mts-kepsek').value.trim();
+                siteState.schools.mts.kuota = document.getElementById('edit-mts-kuota').value.trim();
+                siteState.schools.mts.desc = document.getElementById('edit-mts-desc').value.trim();
+                siteState.schools.mts.curriculum = document.getElementById('edit-mts-curr').value.split('\n').map(s => s.trim()).filter(Boolean);
+                siteState.schools.mts.facilities = document.getElementById('edit-mts-fac').value.split('\n').map(s => s.trim()).filter(Boolean);
+                saveSiteState();
+                showAdminToast('Profil & foto MTs Miftahun Najah berhasil disimpan!');
+            });
+        }
 
-        document.getElementById('admin-sma-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            siteState.schools.sma.image = document.getElementById('edit-sma-image').value.trim() || defaultSiteState.schools.sma.image;
-            siteState.schools.sma.kepsek = document.getElementById('edit-sma-kepsek').value.trim();
-            siteState.schools.sma.kuota = document.getElementById('edit-sma-kuota').value.trim();
-            siteState.schools.sma.desc = document.getElementById('edit-sma-desc').value.trim();
-            siteState.schools.sma.curriculum = document.getElementById('edit-sma-curr').value.split('\n').map(s => s.trim()).filter(Boolean);
-            siteState.schools.sma.facilities = document.getElementById('edit-sma-fac').value.split('\n').map(s => s.trim()).filter(Boolean);
-            saveSiteState();
-            showAdminToast('Profil SMA Islam As-Salsabila berhasil disimpan!');
-        });
+        const adminSmaFormEl = document.getElementById('admin-sma-form');
+        if (adminSmaFormEl) {
+            adminSmaFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                siteState.schools.sma.image = document.getElementById('edit-sma-image').value.trim() || defaultSiteState.schools.sma.image;
+                siteState.schools.sma.kepsek = document.getElementById('edit-sma-kepsek').value.trim();
+                siteState.schools.sma.kuota = document.getElementById('edit-sma-kuota').value.trim();
+                siteState.schools.sma.desc = document.getElementById('edit-sma-desc').value.trim();
+                siteState.schools.sma.curriculum = document.getElementById('edit-sma-curr').value.split('\n').map(s => s.trim()).filter(Boolean);
+                siteState.schools.sma.facilities = document.getElementById('edit-sma-fac').value.split('\n').map(s => s.trim()).filter(Boolean);
+                saveSiteState();
+                showAdminToast('Profil & foto SMA Islam As-Salsabila berhasil disimpan!');
+            });
+        }
 
-        // Data PPDB Masuk
         function renderAdminPPDBTable() {
             const tbody = document.getElementById('admin-ppdb-tbody');
             const badge = document.getElementById('admin-ppdb-badge');
@@ -2550,7 +2600,7 @@
                 return;
             }
 
-            tbody.innerHTML = rows.map((sub, index) => {
+            tbody.innerHTML = rows.map((sub) => {
                 const realIndex = siteState.ppdbSubmissions.indexOf(sub);
                 const statusBadge = sub.status === 'Diterima'
                     ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
@@ -2630,7 +2680,6 @@
             showAdminToast('File CSV PPDB berhasil diunduh!');
         }
 
-        // Backup, Restore, Password & Reset
         function exportBackupJSON() {
             const dataStr = JSON.stringify(siteState, null, 2);
             const blob = new Blob([dataStr], { type: 'application/json' });
@@ -2653,15 +2702,7 @@
                 try {
                     const imported = JSON.parse(e.target.result);
                     if (imported && typeof imported === 'object') {
-                        siteState = {
-                            ...defaultSiteState,
-                            ...imported,
-                            identitas: { ...defaultSiteState.identitas, ...(imported.identitas || {}) },
-                            schools: {
-                                mts: { ...defaultSiteState.schools.mts, ...(imported.schools?.mts || {}) },
-                                sma: { ...defaultSiteState.schools.sma, ...(imported.schools?.sma || {}) }
-                            }
-                        };
+                        siteState = mergeWithDefaults(imported);
                         saveSiteState();
                         populateAdminForms();
                         renderAdminNewsList();
@@ -2706,22 +2747,25 @@
             }
         }
 
-        document.getElementById('admin-change-pass-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const newPass = document.getElementById('new-admin-pass').value.trim();
-            if (newPass.length < 4) return;
-            siteState.adminPassword = newPass;
-            saveSiteState();
-            this.reset();
-            showAdminToast('Password admin berhasil diperbarui!');
-        });
+        const adminChangePassFormEl = document.getElementById('admin-change-pass-form');
+        if (adminChangePassFormEl) {
+            adminChangePassFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const newPass = document.getElementById('new-admin-pass').value.trim();
+                if (newPass.length < 4) return;
+                siteState.adminPassword = newPass;
+                saveSiteState();
+                this.reset();
+                showAdminToast('Password admin berhasil diperbarui!');
+            });
+        }
 
         function resetAllSiteData() {
             try {
                 localStorage.removeItem(STORAGE_KEY);
                 localStorage.removeItem(ANNOUNCEMENT_STORAGE_KEY);
             } catch (e) {}
-            siteState = JSON.parse(JSON.stringify(defaultSiteState));
+            siteState = mergeWithDefaults(defaultSiteState);
             setPPDBAnnouncement('PPDB Tahun Ajaran 2026/2027 Telah Dibuka!', false);
             applySiteStateToDOM();
             populateAdminForms();
@@ -2730,18 +2774,9 @@
             showAdminToast('Seluruh data dikembalikan ke pengaturan awal.');
         }
 
-        // Inisialisasi saat halaman dimuat
         document.addEventListener('DOMContentLoaded', function() {
             if (bakedSiteState && !localStorage.getItem(STORAGE_KEY)) {
-                siteState = {
-                    ...defaultSiteState,
-                    ...bakedSiteState,
-                    identitas: { ...defaultSiteState.identitas, ...(bakedSiteState.identitas || {}) },
-                    schools: {
-                        mts: { ...defaultSiteState.schools.mts, ...(bakedSiteState.schools?.mts || {}) },
-                        sma: { ...defaultSiteState.schools.sma, ...(bakedSiteState.schools?.sma || {}) }
-                    }
-                };
+                siteState = mergeWithDefaults(bakedSiteState);
             }
             applySiteStateToDOM();
             initPPDBAnnouncement();
