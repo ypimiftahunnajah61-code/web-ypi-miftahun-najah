@@ -2849,34 +2849,73 @@
             }
         }
 
-        initAdminFormHandlers();
-        if (adminMtsFormEl) {
-            adminMtsFormEl.addEventListener('submit', function(e) {
-                e.preventDefault();
-                siteState.schools.mts.image = document.getElementById('edit-mts-image').value.trim() || defaultSiteState.schools.mts.image;
-                siteState.schools.mts.kepsek = document.getElementById('edit-mts-kepsek').value.trim();
-                siteState.schools.mts.kuota = document.getElementById('edit-mts-kuota').value.trim();
-                siteState.schools.mts.desc = document.getElementById('edit-mts-desc').value.trim();
-                siteState.schools.mts.curriculum = document.getElementById('edit-mts-curr').value.split('\n').map(s => s.trim()).filter(Boolean);
-                siteState.schools.mts.facilities = document.getElementById('edit-mts-fac').value.split('\n').map(s => s.trim()).filter(Boolean);
-                saveSiteState();
-                showAdminToast('Profil & foto MTs Miftahun Najah berhasil disimpan!');
-            });
+        function renderAdminNewsList() {
+            const listEl = document.getElementById('admin-news-list');
+            const countEl = document.getElementById('admin-news-count');
+            const items = Array.isArray(siteState.news) ? siteState.news : [];
+
+            if (countEl) {
+                countEl.textContent = `${items.length} Berita`;
+            }
+            if (!listEl) return;
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center rounded-2xl border border-dashed border-slate-300 text-slate-400 text-sm">Belum ada berita yang dipublikasikan.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = items.map(item => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="px-2.5 py-0.5 rounded-full font-bold ${getCategoryBadgeColor(item.category)}">${item.category}</span>
+                            <span class="text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${item.date}</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-900 truncate">${item.title}</h4>
+                        <p class="text-xs text-slate-600 line-clamp-2">${item.excerpt}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="editNewsItem(${item.id})" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer" title="Edit Berita">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" onclick="deleteNewsItem(${item.id})" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition cursor-pointer" title="Hapus Berita">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        const adminSmaFormEl = document.getElementById('admin-sma-form');
-        if (adminSmaFormEl) {
-            adminSmaFormEl.addEventListener('submit', function(e) {
-                e.preventDefault();
-                siteState.schools.sma.image = document.getElementById('edit-sma-image').value.trim() || defaultSiteState.schools.sma.image;
-                siteState.schools.sma.kepsek = document.getElementById('edit-sma-kepsek').value.trim();
-                siteState.schools.sma.kuota = document.getElementById('edit-sma-kuota').value.trim();
-                siteState.schools.sma.desc = document.getElementById('edit-sma-desc').value.trim();
-                siteState.schools.sma.curriculum = document.getElementById('edit-sma-curr').value.split('\n').map(s => s.trim()).filter(Boolean);
-                siteState.schools.sma.facilities = document.getElementById('edit-sma-fac').value.split('\n').map(s => s.trim()).filter(Boolean);
-                saveSiteState();
-                showAdminToast('Profil & foto SMA Islam As-Salsabila berhasil disimpan!');
-            });
+        function editNewsItem(id) {
+            const item = (siteState.news || []).find(n => String(n.id) === String(id));
+            if (!item) return;
+
+            document.getElementById('edit-news-id').value = item.id;
+            document.getElementById('news-input-title').value = item.title;
+            document.getElementById('news-input-category').value = item.category;
+            document.getElementById('news-input-date').value = item.date;
+            document.getElementById('news-input-image').value = item.image || '';
+            document.getElementById('news-input-excerpt').value = item.excerpt;
+
+            document.getElementById('news-form-title').textContent = 'Edit Berita / Pengumuman';
+            document.getElementById('news-submit-label').textContent = 'Simpan Perubahan Berita';
+            document.getElementById('news-cancel-edit').classList.remove('hidden');
+        }
+
+        function deleteNewsItem(id) {
+            siteState.news = (siteState.news || []).filter(n => String(n.id) !== String(id));
+            saveSiteState();
+            renderAdminNewsList();
+            showAdminToast('Berita berhasil dihapus.');
+        }
+
+        function resetNewsForm() {
+            const form = document.getElementById('admin-news-form');
+            if (form) form.reset();
+            document.getElementById('edit-news-id').value = '';
+            document.getElementById('news-form-title').textContent = 'Tambah Berita / Pengumuman';
+            document.getElementById('news-submit-label').textContent = 'Publikasikan Berita';
+            document.getElementById('news-cancel-edit').classList.add('hidden');
         }
 
         function renderAdminPPDBTable() {
@@ -3041,19 +3080,6 @@
                 console.error('Gagal mengunduh HTML terupdate:', err);
                 showAdminToast('Gagal membuat file HTML terupdate.');
             }
-        }
-
-        const adminChangePassFormEl = document.getElementById('admin-change-pass-form');
-        if (adminChangePassFormEl) {
-            adminChangePassFormEl.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const newPass = document.getElementById('new-admin-pass').value.trim();
-                if (newPass.length < 4) return;
-                siteState.adminPassword = newPass;
-                saveSiteState();
-                this.reset();
-                showAdminToast('Password admin berhasil diperbarui!');
-            });
         }
 
         function resetAllSiteData() {
