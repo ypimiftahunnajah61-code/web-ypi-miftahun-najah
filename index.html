@@ -1073,8 +1073,8 @@
                             </button>
                         </li>
                         <li class="pt-1">
-                            <a href="#ppdb" class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-900 hover:bg-emerald-800 text-amber-300 px-3 py-2 rounded-lg border border-emerald-700 transition">
-                                <i class="fa-solid fa-arrow-right"></i> Info PPDB 2026/2027
+                            <a id="footer-ppdb-info-link" href="#ppdb" class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-900 hover:bg-emerald-800 text-amber-300 px-3 py-2 rounded-lg border border-emerald-700 transition">
+                                <i class="fa-solid fa-arrow-right"></i> <span id="footer-ppdb-info-label">Info PPDB 2026/2027</span>
                             </a>
                         </li>
                     </ul>
@@ -1319,72 +1319,18 @@
                                         <i class="fa-solid fa-tag mr-1"></i> Label Badge Formulir PPDB
                                     </label>
                                     <input type="text" id="cfg-ppdb-badge" placeholder="Penerimaan Siswa Baru 2026/2027" class="w-full px-4 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-slate-800 focus:border-emerald-600 outline-none">
-                                </div>
-
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Resmi Yayasan</label>
-                                        <input type="email" id="cfg-email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Alamat Lengkap Komplek Sekolah</label>
-                                        <input type="text" id="cfg-alamat" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Deskripsi Singkat Hero (Halaman Utama)</label>
-                                    <textarea id="cfg-hero-desc" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none"></textarea>
-                                </div>
-
-                                <div>
-                                    <label for="cfg-hero-image" class="block text-xs font-bold uppercase text-slate-600 mb-1">
-                                        <i class="fa-solid fa-image mr-1 text-emerald-700"></i> URL Foto Utama (Hero Section)
-                                    </label>
-                                    <input type="url" id="cfg-hero-image" placeholder="https://contoh.com/foto-sekolah.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
-                                    <p class="text-[11px] text-slate-400 mt-1">Tempelkan tautan langsung gambar (HTTPS) atau file gambar yang sudah diunggah ke repository GitHub Anda.</p>
-                                </div>
-
-                                <div class="border-t border-slate-200 pt-4 mt-4">
-                                    <h4 class="font-bold text-sm text-emerald-900 mb-3"><i class="fa-solid fa-user-tie mr-1.5 text-amber-600"></i> Sambutan Pimpinan / Ketua Yayasan</h4>
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
                                         <div>
-                                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Pimpinan / Ketua Yayasan</label>
-                                            <input type="text" id="cfg-sambutan-nama" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                            <label for="cfg-footer-ppdb-label" class="block text-[11px] font-bold uppercase text-amber-900 mb-1">
+                                                <i class="fa-solid fa-link mr-1"></i> Teks Tombol Info PPDB (Footer)
+                                            </label>
+                                            <input type="text" id="cfg-footer-ppdb-label" placeholder="Info PPDB 2026/2027" class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-slate-800 focus:border-emerald-600 outline-none">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Jabatan</label>
-                                            <input type="text" id="cfg-sambutan-jabatan" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Isi Kutipan Sambutan</label>
-                                        <textarea id="cfg-sambutan-teks" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none"></textarea>
-                                    </div>
-                                </div>
-
-                                <div class="border-t border-slate-200 pt-4 mt-4">
-                                    <h4 class="font-bold text-sm text-emerald-900 mb-3"><i class="fa-solid fa-chart-simple mr-1.5 text-amber-600"></i> Statistik Singkat (Angka & Label)</h4>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 1</label>
-                                            <input type="text" id="cfg-stat-val-1" required placeholder="850+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
-                                            <input type="text" id="cfg-stat-lbl-1" required placeholder="Peserta Didik Aktif" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
-                                        </div>
-                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 2</label>
-                                            <input type="text" id="cfg-stat-val-2" required placeholder="65+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
-                                            <input type="text" id="cfg-stat-lbl-2" required placeholder="Guru & Asatidz Kompeten" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
-                                        </div>
-                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 3</label>
-                                            <input type="text" id="cfg-stat-val-3" required placeholder="18+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
-                                            <input type="text" id="cfg-stat-lbl-3" required placeholder="Ekstrakurikuler & Minat" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
-                                        </div>
-                                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
-                                            <label class="block text-[11px] font-bold uppercase text-slate-500">Statistik 4</label>
-                                            <input type="text" id="cfg-stat-val-4" required placeholder="120+" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-emerald-950 focus:border-emerald-600 outline-none">
-                                            <input type="text" id="cfg-stat-lbl-4" required placeholder="Prestasi Akademik & Seni" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs focus:border-emerald-600 outline-none">
+                                            <label for="cfg-footer-ppdb-link" class="block text-[11px] font-bold uppercase text-amber-900 mb-1">
+                                                <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Tautan Info PPDB (#ppdb / URL)
+                                            </label>
+                                            <input type="text" id="cfg-footer-ppdb-link" placeholder="#ppdb" class="w-full px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-slate-800 focus:border-emerald-600 outline-none">
                                         </div>
                                     </div>
                                 </div>
@@ -1712,6 +1658,8 @@
             identitas: {
                 yayasan: 'Yayasan Pendidikan Islam (YPI) Miftahun Najah',
                 ppdbBadge: 'Penerimaan Siswa Baru 2026/2027',
+                footerPpdbLabel: 'Info PPDB 2026/2027',
+                footerPpdbLink: '#ppdb',
                 wa: '0812-3456-7890',
                 email: 'info@ypimiftahunnajah.sch.id',
                 alamat: 'Komplek Pendidikan YPI Miftahun Najah, Kec. Sindang Jaya, Kab. Tangerang, Banten 15560',
@@ -1938,6 +1886,12 @@
 
             const ppdbBadgeEl = document.getElementById('ppdb-section-badge-text');
             if (ppdbBadgeEl) ppdbBadgeEl.textContent = id.ppdbBadge || 'Penerimaan Siswa Baru 2026/2027';
+
+            const footerPpdbLabelEl = document.getElementById('footer-ppdb-info-label');
+            if (footerPpdbLabelEl) footerPpdbLabelEl.textContent = id.footerPpdbLabel || 'Info PPDB 2026/2027';
+
+            const footerPpdbLinkEl = document.getElementById('footer-ppdb-info-link');
+            if (footerPpdbLinkEl) footerPpdbLinkEl.href = (id.footerPpdbLink || '#ppdb').trim() || '#ppdb';
 
             const heroDescEl = document.getElementById('hero-desc-text');
             if (heroDescEl) heroDescEl.textContent = id.heroDesc;
@@ -2621,6 +2575,10 @@
             document.getElementById('cfg-yayasan').value = id.yayasan;
             const badgeInput = document.getElementById('cfg-ppdb-badge');
             if (badgeInput) badgeInput.value = id.ppdbBadge || 'Penerimaan Siswa Baru 2026/2027';
+            const footerPpdbLabelInput = document.getElementById('cfg-footer-ppdb-label');
+            if (footerPpdbLabelInput) footerPpdbLabelInput.value = id.footerPpdbLabel || 'Info PPDB 2026/2027';
+            const footerPpdbLinkInput = document.getElementById('cfg-footer-ppdb-link');
+            if (footerPpdbLinkInput) footerPpdbLinkInput.value = id.footerPpdbLink || '#ppdb';
             document.getElementById('cfg-wa').value = id.wa;
             document.getElementById('cfg-email').value = id.email;
             document.getElementById('cfg-alamat').value = id.alamat;
@@ -2666,6 +2624,8 @@
                 siteState.identitas = {
                     yayasan: document.getElementById('cfg-yayasan').value.trim(),
                     ppdbBadge: (document.getElementById('cfg-ppdb-badge')?.value || '').trim() || 'Penerimaan Siswa Baru 2026/2027',
+                    footerPpdbLabel: (document.getElementById('cfg-footer-ppdb-label')?.value || '').trim() || 'Info PPDB 2026/2027',
+                    footerPpdbLink: (document.getElementById('cfg-footer-ppdb-link')?.value || '').trim() || '#ppdb',
                     wa: document.getElementById('cfg-wa').value.trim(),
                     email: document.getElementById('cfg-email').value.trim(),
                     alamat: document.getElementById('cfg-alamat').value.trim(),
