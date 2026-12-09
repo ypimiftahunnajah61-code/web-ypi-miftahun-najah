@@ -756,17 +756,23 @@
                             <i class="fa-solid fa-bullhorn text-lg"></i>
                         </span>
                         <div>
-                            <h3 class="font-display text-lg sm:text-xl font-bold">Pengumuman Utama & Agenda Terdekat</h3>
+                            <h3 id="agenda-strip-heading" class="font-display text-lg sm:text-xl font-bold">Pengumuman Utama & Agenda Terdekat</h3>
                             <p id="main-announcement-subtext" class="text-xs text-amber-300 font-semibold">PPDB Tahun Ajaran 2026/2027 Telah Dibuka!</p>
                         </div>
                     </div>
-                    <a href="#ppdb" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0">
-                        <i class="fa-solid fa-user-plus"></i>
-                        <span>Daftar Sekarang</span>
-                    </a>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openAgendaEditorFromPage()" class="inline-flex items-center justify-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 text-amber-200 border border-emerald-600/80 text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer" title="Edit Pengumuman Utama & Agenda Terdekat">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Edit Agenda</span>
+                        </button>
+                        <a id="agenda-cta-link" href="#ppdb" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span id="agenda-cta-label">Daftar Sekarang</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div id="agenda-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl flex items-center gap-4">
                         <div class="bg-amber-400 text-emerald-950 rounded-xl px-3 py-2 text-center shrink-0 min-w-[64px]">
                             <span class="block text-lg font-extrabold leading-none">15</span>
@@ -1395,6 +1401,53 @@
 
                     <!-- TAB 2: KELOLA BERITA & AGENDA -->
                     <div id="admin-panel-berita" class="admin-panel hidden space-y-6">
+                        <!-- Editor Khusus Pengumuman Utama & 3 Kartu Agenda Terdekat -->
+                        <div id="admin-agenda-card-box" class="bg-emerald-950 text-white p-6 rounded-2xl border border-emerald-800 shadow-sm space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-800 pb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-9 h-9 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-bold">
+                                        <i class="fa-solid fa-calendar-check"></i>
+                                    </span>
+                                    <div>
+                                        <h3 class="font-display font-bold text-base sm:text-lg text-amber-300">Edit Pengumuman Utama & Agenda Terdekat</h3>
+                                        <p class="text-xs text-emerald-200">Ubah tanggal, bulan, label kategori, judul 3 kartu agenda, judul strip, serta tombol aksi.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form id="admin-agenda-form" class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="agenda-heading-input" class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Judul Bagian</label>
+                                        <input type="text" id="agenda-heading-input" required class="w-full px-3.5 py-2 rounded-xl bg-emerald-900/90 border border-emerald-700 text-white text-sm focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="agenda-subtext-input" class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Teks Pengumuman Utama</label>
+                                        <input type="text" id="agenda-subtext-input" required class="w-full px-3.5 py-2 rounded-xl bg-emerald-900/90 border border-emerald-700 text-amber-300 font-semibold text-sm focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label for="agenda-cta-label-input" class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Teks Tombol</label>
+                                            <input type="text" id="agenda-cta-label-input" required class="w-full px-3 py-2 rounded-xl bg-emerald-900/90 border border-emerald-700 text-white text-sm focus:border-amber-400 outline-none">
+                                        </div>
+                                        <div>
+                                            <label for="agenda-cta-link-input" class="block text-[11px] font-bold uppercase text-emerald-200 mb-1">Tautan (#id / URL)</label>
+                                            <input type="text" id="agenda-cta-link-input" required class="w-full px-3 py-2 rounded-xl bg-emerald-900/90 border border-emerald-700 text-white text-sm focus:border-amber-400 outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="admin-agenda-items-container" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+                                <div class="flex justify-end pt-1">
+                                    <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-floppy-disk"></i>
+                                        <span>Simpan Agenda Terdekat</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                             <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
                                 <h3 id="news-form-title" class="font-display font-bold text-lg text-slate-900 mb-4">Tambah Berita / Pengumuman</h3>
@@ -1752,6 +1805,35 @@
                     image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80'
                 }
             ],
+            agendaStrip: {
+                heading: 'Pengumuman Utama & Agenda Terdekat',
+                subtext: 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!',
+                ctaLabel: 'Daftar Sekarang',
+                ctaLink: '#ppdb',
+                items: [
+                    {
+                        day: '15',
+                        month: 'Jan',
+                        tag: 'PPDB Gelombang 1',
+                        title: 'Pembukaan Pendaftaran MTs & SMA',
+                        theme: 'gold'
+                    },
+                    {
+                        day: '02',
+                        month: 'Feb',
+                        tag: 'MTs Miftahun Najah',
+                        title: 'Munaqosyah Tahfidz Juz 30',
+                        theme: 'emerald'
+                    },
+                    {
+                        day: '20',
+                        month: 'Feb',
+                        tag: 'SMA Islam As-Salsabila',
+                        title: 'Expo Kampus & Try Out SNBT',
+                        theme: 'emerald'
+                    }
+                ]
+            },
             ppdbSubmissions: [
                 {
                     regId: 'PPDB-MTS-2026-1024',
@@ -1790,6 +1872,11 @@
                 ...defStat,
                 ...(Array.isArray(safeRaw.stats) && safeRaw.stats[i] ? safeRaw.stats[i] : {})
             }));
+            const rawAgenda = (safeRaw.agendaStrip && typeof safeRaw.agendaStrip === 'object') ? safeRaw.agendaStrip : {};
+            const mergedAgendaItems = defaultSiteState.agendaStrip.items.map((defItem, i) => ({
+                ...defItem,
+                ...(Array.isArray(rawAgenda.items) && rawAgenda.items[i] ? rawAgenda.items[i] : {})
+            }));
             return {
                 ...defaultSiteState,
                 ...safeRaw,
@@ -1800,6 +1887,11 @@
                     sma: { ...defaultSiteState.schools.sma, ...(safeRaw.schools?.sma || {}) }
                 },
                 news: Array.isArray(safeRaw.news) ? safeRaw.news : defaultSiteState.news,
+                agendaStrip: {
+                    ...defaultSiteState.agendaStrip,
+                    ...rawAgenda,
+                    items: mergedAgendaItems
+                },
                 ppdbSubmissions: Array.isArray(safeRaw.ppdbSubmissions) ? safeRaw.ppdbSubmissions : defaultSiteState.ppdbSubmissions
             };
         }
@@ -1907,7 +1999,148 @@
             document.getElementById('sma-card-kepsek').textContent = sma.kepsek;
             document.getElementById('sma-card-kuota').textContent = sma.kuota;
 
+            renderAgendaStrip();
             renderNews(currentNewsFilter);
+        }
+
+        function renderAgendaStrip() {
+            const agenda = siteState.agendaStrip || defaultSiteState.agendaStrip;
+            const headingEl = document.getElementById('agenda-strip-heading');
+            const subtextEl = document.getElementById('main-announcement-subtext');
+            const ctaLabelEl = document.getElementById('agenda-cta-label');
+            const ctaLinkEl = document.getElementById('agenda-cta-link');
+            const gridEl = document.getElementById('agenda-cards-grid');
+
+            if (headingEl) headingEl.textContent = agenda.heading || defaultSiteState.agendaStrip.heading;
+            if (subtextEl && !localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY)) {
+                subtextEl.textContent = agenda.subtext || defaultSiteState.agendaStrip.subtext;
+            }
+            if (ctaLabelEl) ctaLabelEl.textContent = agenda.ctaLabel || defaultSiteState.agendaStrip.ctaLabel;
+            if (ctaLinkEl) ctaLinkEl.href = agenda.ctaLink || defaultSiteState.agendaStrip.ctaLink;
+
+            if (!gridEl) return;
+            const items = Array.isArray(agenda.items) && agenda.items.length ? agenda.items : defaultSiteState.agendaStrip.items;
+
+            gridEl.innerHTML = items.map((item, idx) => {
+                const isGold = item.theme === 'gold' || (item.theme === undefined && idx === 0);
+                const dateBoxClass = isGold
+                    ? 'bg-amber-400 text-emerald-950'
+                    : 'bg-emerald-700 text-white';
+                const tagColorClass = isGold
+                    ? 'text-amber-300'
+                    : 'text-emerald-300';
+
+                return `
+                    <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl flex items-center gap-4">
+                        <div class="${dateBoxClass} rounded-xl px-3 py-2 text-center shrink-0 min-w-[64px]">
+                            <span class="block text-lg font-extrabold leading-none">${item.day || ''}</span>
+                            <span class="block text-[11px] font-bold uppercase mt-1">${item.month || ''}</span>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[11px] font-semibold ${tagColorClass} uppercase block truncate">${item.tag || ''}</span>
+                            <h4 class="font-bold text-sm text-white mt-0.5">${item.title || ''}</h4>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAdminAgendaForm() {
+            const agenda = siteState.agendaStrip || defaultSiteState.agendaStrip;
+            const headingInput = document.getElementById('agenda-heading-input');
+            const subtextInput = document.getElementById('agenda-subtext-input');
+            const ctaLabelInput = document.getElementById('agenda-cta-label-input');
+            const ctaLinkInput = document.getElementById('agenda-cta-link-input');
+            const itemsContainer = document.getElementById('admin-agenda-items-container');
+
+            if (headingInput) headingInput.value = agenda.heading || '';
+            if (subtextInput) subtextInput.value = agenda.subtext || '';
+            if (ctaLabelInput) ctaLabelInput.value = agenda.ctaLabel || '';
+            if (ctaLinkInput) ctaLinkInput.value = agenda.ctaLink || '#ppdb';
+
+            if (!itemsContainer) return;
+            const items = Array.isArray(agenda.items) && agenda.items.length ? agenda.items : defaultSiteState.agendaStrip.items;
+
+            itemsContainer.innerHTML = items.map((item, idx) => `
+                <div class="bg-emerald-900/60 border border-emerald-700/80 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Kartu Agenda #${idx + 1}</span>
+                        <select id="agenda-item-theme-${idx}" class="bg-emerald-950 border border-emerald-700 text-emerald-100 text-[11px] rounded-lg px-2 py-1 outline-none">
+                            <option value="gold" ${item.theme === 'gold' ? 'selected' : ''}>Badge Emas</option>
+                            <option value="emerald" ${item.theme !== 'gold' ? 'selected' : ''}>Badge Zamrud</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="agenda-item-day-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Tanggal</label>
+                            <input type="text" id="agenda-item-day-${idx}" value="${(item.day || '').replace(/"/g, '&quot;')}" required placeholder="15" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-white text-xs focus:border-amber-400 outline-none">
+                        </div>
+                        <div>
+                            <label for="agenda-item-month-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Bulan</label>
+                            <input type="text" id="agenda-item-month-${idx}" value="${(item.month || '').replace(/"/g, '&quot;')}" required placeholder="Jan" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-white text-xs focus:border-amber-400 outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="agenda-item-tag-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Label / Kategori</label>
+                        <input type="text" id="agenda-item-tag-${idx}" value="${(item.tag || '').replace(/"/g, '&quot;')}" required placeholder="PPDB Gelombang 1" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-amber-200 text-xs focus:border-amber-400 outline-none">
+                    </div>
+                    <div>
+                        <label for="agenda-item-title-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Judul Agenda</label>
+                        <input type="text" id="agenda-item-title-${idx}" value="${(item.title || '').replace(/"/g, '&quot;')}" required placeholder="Pembukaan Pendaftaran MTs & SMA" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-white font-semibold text-xs focus:border-amber-400 outline-none">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAgendaEditorFromPage() {
+            if (!isAdminLoggedIn()) {
+                try {
+                    sessionStorage.setItem(SESSION_KEY, 'true');
+                } catch (e) {}
+                updateAdminAuthUI();
+            }
+            openAdminDashboard();
+            switchAdminTab('berita');
+            setTimeout(() => {
+                const box = document.getElementById('admin-agenda-card-box');
+                if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 120);
+        }
+
+        const adminAgendaFormEl = document.getElementById('admin-agenda-form');
+        if (adminAgendaFormEl) {
+            adminAgendaFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const currentItems = (siteState.agendaStrip && Array.isArray(siteState.agendaStrip.items))
+                    ? siteState.agendaStrip.items
+                    : defaultSiteState.agendaStrip.items;
+
+                const updatedItems = currentItems.map((orig, idx) => ({
+                    day: document.getElementById(`agenda-item-day-${idx}`)?.value.trim() || orig.day,
+                    month: document.getElementById(`agenda-item-month-${idx}`)?.value.trim() || orig.month,
+                    tag: document.getElementById(`agenda-item-tag-${idx}`)?.value.trim() || orig.tag,
+                    title: document.getElementById(`agenda-item-title-${idx}`)?.value.trim() || orig.title,
+                    theme: document.getElementById(`agenda-item-theme-${idx}`)?.value || orig.theme || 'emerald'
+                }));
+
+                const newSubtext = document.getElementById('agenda-subtext-input')?.value.trim() || defaultSiteState.agendaStrip.subtext;
+
+                siteState.agendaStrip = {
+                    heading: document.getElementById('agenda-heading-input')?.value.trim() || defaultSiteState.agendaStrip.heading,
+                    subtext: newSubtext,
+                    ctaLabel: document.getElementById('agenda-cta-label-input')?.value.trim() || defaultSiteState.agendaStrip.ctaLabel,
+                    ctaLink: document.getElementById('agenda-cta-link-input')?.value.trim() || defaultSiteState.agendaStrip.ctaLink,
+                    items: updatedItems
+                };
+
+                try {
+                    localStorage.removeItem(ANNOUNCEMENT_STORAGE_KEY);
+                } catch (err) {}
+                setPPDBAnnouncement(newSubtext, true);
+                saveSiteState();
+                renderAdminAgendaForm();
+                showAdminToast('Pengumuman utama & 3 kartu agenda terdekat berhasil diperbarui!');
+            });
         }
 
         // Mobile Menu Toggle
@@ -2352,6 +2585,7 @@
 
         function openAdminDashboard() {
             populateAdminForms();
+            renderAdminAgendaForm();
             renderAdminNewsList();
             renderAdminPPDBTable();
             updateAdminAuthUI();
