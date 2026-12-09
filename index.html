@@ -761,7 +761,7 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button type="button" onclick="openAgendaEditorFromPage()" class="inline-flex items-center justify-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 text-amber-200 border border-emerald-600/80 text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer" title="Edit Pengumuman Utama & Agenda Terdekat">
+                        <button id="edit-agenda-btn" type="button" onclick="openAgendaEditorFromPage()" class="hidden inline-flex items-center justify-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 text-amber-200 border border-emerald-600/80 text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer" title="Edit Pengumuman Utama & Agenda Terdekat">
                             <i class="fa-solid fa-pen-to-square"></i>
                             <span>Edit Agenda</span>
                         </button>
@@ -2094,10 +2094,8 @@
 
         function openAgendaEditorFromPage() {
             if (!isAdminLoggedIn()) {
-                try {
-                    sessionStorage.setItem(SESSION_KEY, 'true');
-                } catch (e) {}
-                updateAdminAuthUI();
+                handleAdminAccess();
+                return;
             }
             openAdminDashboard();
             switchAdminTab('berita');
@@ -2507,8 +2505,10 @@
             const headerLabel = document.getElementById('header-admin-label');
             const mobileLabel = document.getElementById('mobile-admin-label');
             const footerLabel = document.getElementById('footer-admin-btn-text');
+            const editAgendaBtn = document.getElementById('edit-agenda-btn');
 
             if (statusBar) statusBar.classList.toggle('hidden', !loggedIn);
+            if (editAgendaBtn) editAgendaBtn.classList.toggle('hidden', !loggedIn);
             if (headerLabel) headerLabel.textContent = loggedIn ? 'Panel Admin' : 'Admin';
             if (mobileLabel) mobileLabel.textContent = loggedIn ? 'Buka Panel Admin' : 'Login Panel Admin';
             if (footerLabel) footerLabel.textContent = loggedIn ? 'Panel Admin' : 'Login Admin';
