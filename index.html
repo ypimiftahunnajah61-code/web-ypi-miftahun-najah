@@ -1364,6 +1364,14 @@
                                     <textarea id="cfg-hero-desc" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none"></textarea>
                                 </div>
 
+                                <div>
+                                    <label for="cfg-hero-image" class="block text-xs font-bold uppercase text-slate-600 mb-1">
+                                        <i class="fa-solid fa-image mr-1 text-emerald-700"></i> URL Foto Utama (Hero Section)
+                                    </label>
+                                    <input type="url" id="cfg-hero-image" placeholder="https://contoh.com/foto-sekolah.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                    <p class="text-[11px] text-slate-400 mt-1">Gunakan tautan langsung gambar (HTTPS) atau biarkan bawaan. Jika gambar gagal dimuat, sistem otomatis menampilkan gambar cadangan.</p>
+                                </div>
+
                                 <div class="border-t border-slate-200 pt-4 mt-4">
                                     <h4 class="font-bold text-sm text-emerald-900 mb-3"><i class="fa-solid fa-user-tie mr-1.5 text-amber-600"></i> Sambutan Pimpinan / Ketua Yayasan</h4>
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
@@ -1463,6 +1471,12 @@
                                     </div>
                                 </div>
                                 <form id="admin-mts-form" class="space-y-3.5">
+                                    <div>
+                                        <label for="edit-mts-image" class="block text-xs font-bold text-slate-600 mb-1">
+                                            <i class="fa-solid fa-image mr-1 text-emerald-700"></i> URL Foto MTs Miftahun Najah
+                                        </label>
+                                        <input type="url" id="edit-mts-image" placeholder="https://contoh.com/foto-mts.jpg" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
                                             <label class="block text-xs font-bold text-slate-600 mb-1">Kepala Madrasah</label>
@@ -1501,6 +1515,12 @@
                                     </div>
                                 </div>
                                 <form id="admin-sma-form" class="space-y-3.5">
+                                    <div>
+                                        <label for="edit-sma-image" class="block text-xs font-bold text-slate-600 mb-1">
+                                            <i class="fa-solid fa-image mr-1 text-amber-600"></i> URL Foto SMA Islam As-Salsabila
+                                        </label>
+                                        <input type="url" id="edit-sma-image" placeholder="https://contoh.com/foto-sma.jpg" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                                    </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
                                             <label class="block text-xs font-bold text-slate-600 mb-1">Kepala Sekolah</label>
@@ -1656,6 +1676,7 @@
                 email: 'info@ypimiftahunnajah.sch.id',
                 alamat: 'Komplek Pendidikan YPI Miftahun Najah, Kec. Sindang Jaya, Kab. Tangerang, Banten 15560',
                 heroDesc: 'Selamat datang di portal resmi Yayasan Pendidikan Islam (YPI) Miftahun Najah. Lembaga pendidikan terpadu yang memadukan kurikulum nasional modern dengan nilai-nilai keislaman melalui jenjang MTs Miftahun Najah dan SMA Islam As-Salsabila.',
+                heroImage: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80',
                 sambutanNama: 'Pimpinan & Ketua Yayasan',
                 sambutanJabatan: 'Ketua YPI Miftahun Najah',
                 sambutanTeks: 'Kami berkomitmen menghadirkan lingkungan belajar yang amanah, mendidik dengan keteladanan, serta menyiapkan putra-putri Bapak/Ibu menjadi generasi yang cerdas akalnya dan mulia akhlaknya.'
@@ -1668,6 +1689,7 @@
                     kepsek: 'Kepala MTs Miftahun Najah',
                     kuota: 'Kuota 120 Siswa • Tahfidz',
                     headerBg: 'bg-emerald-900',
+                    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80',
                     desc: 'MTs Miftahun Najah merupakan unit pendidikan tingkat menengah pertama di bawah naungan YPI Miftahun Najah. Mengintegrasikan Kurikulum Merdeka dengan kurikulum keagamaan Kementerian Agama serta pembiasaan ibadah harian agar siswa tumbuh menjadi remaja yang tangguh secara spiritual dan akademis.',
                     curriculum: [
                         'Kurikulum Merdeka & Kemenag RI',
@@ -1692,6 +1714,7 @@
                     kepsek: 'Kepala SMA Islam As-Salsabila',
                     kuota: 'Kuota 120 Siswa • MIPA/IPS',
                     headerBg: 'bg-emerald-950',
+                    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80',
                     desc: 'SMA Islam As-Salsabila hadir sebagai kelanjutan jenjang pendidikan menengah atas yang berfokus pada penguatan daya nalar kritis, penguasaan sains dan ilmu sosial, kecakapan bahasa asing, serta kepemimpinan Muslim muda yang siap melanjutkan ke Perguruan Tinggi Negeri, PTKIN, maupun dunia profesional.',
                     curriculum: [
                         'Kurikulum Merdeka (Peminatan MIPA, IPS & Bahasa)',
@@ -1822,6 +1845,11 @@
             const heroDescEl = document.getElementById('hero-desc-text');
             if (heroDescEl) heroDescEl.textContent = id.heroDesc;
 
+            const heroImgEl = document.querySelector('#beranda img');
+            if (heroImgEl && id.heroImage) {
+                heroImgEl.src = id.heroImage;
+            }
+
             const sambNama = document.getElementById('sambutan-nama');
             if (sambNama) sambNama.textContent = id.sambutanNama;
             const sambJab = document.getElementById('sambutan-jabatan');
@@ -1850,11 +1878,15 @@
 
             // Update Kartu Unit Sekolah
             const mts = siteState.schools.mts;
+            const mtsImgEl = document.querySelector('#card-mts img');
+            if (mtsImgEl && mts.image) mtsImgEl.src = mts.image;
             document.getElementById('mts-card-desc').textContent = mts.desc;
             document.getElementById('mts-card-kepsek').textContent = mts.kepsek;
             document.getElementById('mts-card-kuota').textContent = mts.kuota;
 
             const sma = siteState.schools.sma;
+            const smaImgEl = document.querySelector('#card-sma img');
+            if (smaImgEl && sma.image) smaImgEl.src = sma.image;
             document.getElementById('sma-card-desc').textContent = sma.desc;
             document.getElementById('sma-card-kepsek').textContent = sma.kepsek;
             document.getElementById('sma-card-kuota').textContent = sma.kuota;
@@ -2330,6 +2362,7 @@
             document.getElementById('cfg-email').value = id.email;
             document.getElementById('cfg-alamat').value = id.alamat;
             document.getElementById('cfg-hero-desc').value = id.heroDesc;
+            document.getElementById('cfg-hero-image').value = id.heroImage || '';
             document.getElementById('cfg-sambutan-nama').value = id.sambutanNama;
             document.getElementById('cfg-sambutan-jabatan').value = id.sambutanJabatan;
             document.getElementById('cfg-sambutan-teks').value = id.sambutanTeks;
@@ -2338,6 +2371,7 @@
             document.getElementById('admin-ppdb-announcement-input').value = annTextEl ? annTextEl.textContent.trim() : 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!';
 
             const mts = siteState.schools.mts;
+            document.getElementById('edit-mts-image').value = mts.image || '';
             document.getElementById('edit-mts-kepsek').value = mts.kepsek;
             document.getElementById('edit-mts-kuota').value = mts.kuota;
             document.getElementById('edit-mts-desc').value = mts.desc;
@@ -2345,6 +2379,7 @@
             document.getElementById('edit-mts-fac').value = (mts.facilities || []).join('\n');
 
             const sma = siteState.schools.sma;
+            document.getElementById('edit-sma-image').value = sma.image || '';
             document.getElementById('edit-sma-kepsek').value = sma.kepsek;
             document.getElementById('edit-sma-kuota').value = sma.kuota;
             document.getElementById('edit-sma-desc').value = sma.desc;
@@ -2355,12 +2390,14 @@
         // Submit Identitas Yayasan
         document.getElementById('admin-identitas-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            const fallbackHero = defaultSiteState.identitas.heroImage;
             siteState.identitas = {
                 yayasan: document.getElementById('cfg-yayasan').value.trim(),
                 wa: document.getElementById('cfg-wa').value.trim(),
                 email: document.getElementById('cfg-email').value.trim(),
                 alamat: document.getElementById('cfg-alamat').value.trim(),
                 heroDesc: document.getElementById('cfg-hero-desc').value.trim(),
+                heroImage: document.getElementById('cfg-hero-image').value.trim() || fallbackHero,
                 sambutanNama: document.getElementById('cfg-sambutan-nama').value.trim(),
                 sambutanJabatan: document.getElementById('cfg-sambutan-jabatan').value.trim(),
                 sambutanTeks: document.getElementById('cfg-sambutan-teks').value.trim()
@@ -2473,6 +2510,7 @@
         // Submit Profil MTs & SMA
         document.getElementById('admin-mts-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            siteState.schools.mts.image = document.getElementById('edit-mts-image').value.trim() || defaultSiteState.schools.mts.image;
             siteState.schools.mts.kepsek = document.getElementById('edit-mts-kepsek').value.trim();
             siteState.schools.mts.kuota = document.getElementById('edit-mts-kuota').value.trim();
             siteState.schools.mts.desc = document.getElementById('edit-mts-desc').value.trim();
@@ -2484,6 +2522,7 @@
 
         document.getElementById('admin-sma-form').addEventListener('submit', function(e) {
             e.preventDefault();
+            siteState.schools.sma.image = document.getElementById('edit-sma-image').value.trim() || defaultSiteState.schools.sma.image;
             siteState.schools.sma.kepsek = document.getElementById('edit-sma-kepsek').value.trim();
             siteState.schools.sma.kuota = document.getElementById('edit-sma-kuota').value.trim();
             siteState.schools.sma.desc = document.getElementById('edit-sma-desc').value.trim();
