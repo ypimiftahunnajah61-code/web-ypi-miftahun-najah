@@ -240,11 +240,11 @@
                     <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs sm:text-sm text-emerald-200">
                         <span class="font-medium text-emerald-300">Naungan Yayasan:</span>
                         <button onclick="selectSchoolUnit('mts'); document.getElementById('unit-sekolah').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-2 bg-emerald-800/80 hover:bg-emerald-700 px-3.5 py-1.5 rounded-lg border border-emerald-600/60 transition cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <img id="pill-logo-mts" src="https://placehold.co/48x48/047857/ffffff?text=MTs" onerror="this.src='https://placehold.co/48x48/047857/ffffff?text=MTs'" alt="Logo MTs Miftahun Najah" class="w-4 h-4 rounded-full object-cover bg-white shrink-0">
                             MTs Miftahun Najah
                         </button>
                         <button onclick="selectSchoolUnit('sma'); document.getElementById('unit-sekolah').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-2 bg-emerald-800/80 hover:bg-emerald-700 px-3.5 py-1.5 rounded-lg border border-amber-400/50 transition cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            <img id="pill-logo-sma" src="https://placehold.co/48x48/064e3b/fbbf24?text=SMA" onerror="this.src='https://placehold.co/48x48/064e3b/fbbf24?text=SMA'" alt="Logo SMA Islam As-Salsabila" class="w-4 h-4 rounded-full object-cover bg-white shrink-0">
                             SMA Islam As-Salsabila
                         </button>
                     </div>
@@ -274,8 +274,8 @@
                             <div class="grid grid-cols-2 gap-3 mt-4">
                                 <div onclick="openSchoolModal('mts')" class="cursor-pointer bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700/70 p-3.5 rounded-2xl transition group">
                                     <div class="flex items-center justify-between mb-1.5">
-                                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
-                                            <i class="fa-solid fa-book-quran"></i>
+                                        <span class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center overflow-hidden border border-emerald-500/30">
+                                            <img id="mini-logo-mts" src="https://placehold.co/64x64/047857/ffffff?text=MTs" onerror="this.src='https://placehold.co/64x64/047857/ffffff?text=MTs'" alt="Logo MTs Miftahun Najah" class="w-full h-full object-cover bg-white">
                                         </span>
                                         <i class="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
                                     </div>
@@ -285,8 +285,8 @@
 
                                 <div onclick="openSchoolModal('sma')" class="cursor-pointer bg-emerald-950/80 hover:bg-emerald-900 border border-amber-500/40 p-3.5 rounded-2xl transition group">
                                     <div class="flex items-center justify-between mb-1.5">
-                                        <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">
-                                            <i class="fa-solid fa-graduation-cap"></i>
+                                        <span class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center overflow-hidden border border-amber-400/30">
+                                            <img id="mini-logo-sma" src="https://placehold.co/64x64/064e3b/fbbf24?text=SMA" onerror="this.src='https://placehold.co/64x64/064e3b/fbbf24?text=SMA'" alt="Logo SMA Islam As-Salsabila" class="w-full h-full object-cover bg-white">
                                         </span>
                                         <i class="fa-solid fa-arrow-up-right-from-square text-xs text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
                                     </div>
@@ -513,12 +513,17 @@
                             </span>
                         </div>
                         <div class="absolute bottom-4 left-6 right-6">
-                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                                MTs Miftahun Najah
-                            </h3>
-                            <p class="text-emerald-200 text-sm mt-1">
-                                Madrasah Tsanawiyah Unggulan Berbasis Karakter & Tahfidz
-                            </p>
+                            <div class="flex items-center gap-3">
+                                <img id="card-logo-mts" src="https://placehold.co/96x96/047857/ffffff?text=MTs" onerror="this.src='https://placehold.co/96x96/047857/ffffff?text=MTs'" alt="Logo MTs Miftahun Najah" class="w-12 h-12 rounded-2xl object-cover bg-white border-2 border-amber-300/80 shadow-md shrink-0">
+                                <div class="min-w-0">
+                                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white truncate">
+                                        MTs Miftahun Najah
+                                    </h3>
+                                    <p class="text-emerald-200 text-sm mt-0.5">
+                                        Madrasah Tsanawiyah Unggulan Berbasis Karakter & Tahfidz
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -580,12 +585,17 @@
                             </span>
                         </div>
                         <div class="absolute bottom-4 left-6 right-6">
-                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                                SMA Islam As-Salsabila
-                            </h3>
-                            <p class="text-amber-200 text-sm mt-1">
-                                Sekolah Menengah Atas Islam Modern, Kritis & Siap Kuliah
-                            </p>
+                            <div class="flex items-center gap-3">
+                                <img id="card-logo-sma" src="https://placehold.co/96x96/064e3b/fbbf24?text=SMA" onerror="this.src='https://placehold.co/96x96/064e3b/fbbf24?text=SMA'" alt="Logo SMA Islam As-Salsabila" class="w-12 h-12 rounded-2xl object-cover bg-white border-2 border-amber-400 shadow-md shrink-0">
+                                <div class="min-w-0">
+                                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white truncate">
+                                        SMA Islam As-Salsabila
+                                    </h3>
+                                    <p class="text-amber-200 text-sm mt-0.5">
+                                        Sekolah Menengah Atas Islam Modern, Kritis & Siap Kuliah
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1061,15 +1071,21 @@
                     <h4 class="font-display font-bold text-white text-base">Unit Pendidikan</h4>
                     <ul class="space-y-3 text-sm">
                         <li>
-                            <button onclick="openSchoolModal('mts')" class="text-left group cursor-pointer">
-                                <span class="block font-semibold text-amber-300 group-hover:underline">1. MTs Miftahun Najah</span>
-                                <span class="block text-xs text-emerald-300">Jenjang Madrasah Tsanawiyah (SMP)</span>
+                            <button onclick="openSchoolModal('mts')" class="text-left group cursor-pointer flex items-center gap-3">
+                                <img id="footer-logo-mts" src="https://placehold.co/64x64/047857/ffffff?text=MTs" onerror="this.src='https://placehold.co/64x64/047857/ffffff?text=MTs'" alt="Logo MTs Miftahun Najah" class="w-9 h-9 rounded-xl object-cover bg-white border border-emerald-700 shrink-0">
+                                <div>
+                                    <span class="block font-semibold text-amber-300 group-hover:underline">1. MTs Miftahun Najah</span>
+                                    <span class="block text-xs text-emerald-300">Jenjang Madrasah Tsanawiyah (SMP)</span>
+                                </div>
                             </button>
                         </li>
                         <li>
-                            <button onclick="openSchoolModal('sma')" class="text-left group cursor-pointer">
-                                <span class="block font-semibold text-amber-300 group-hover:underline">2. SMA Islam As-Salsabila</span>
-                                <span class="block text-xs text-emerald-300">Jenjang Sekolah Menengah Atas</span>
+                            <button onclick="openSchoolModal('sma')" class="text-left group cursor-pointer flex items-center gap-3">
+                                <img id="footer-logo-sma" src="https://placehold.co/64x64/064e3b/fbbf24?text=SMA" onerror="this.src='https://placehold.co/64x64/064e3b/fbbf24?text=SMA'" alt="Logo SMA Islam As-Salsabila" class="w-9 h-9 rounded-xl object-cover bg-white border border-amber-500/50 shrink-0">
+                                <div>
+                                    <span class="block font-semibold text-amber-300 group-hover:underline">2. SMA Islam As-Salsabila</span>
+                                    <span class="block text-xs text-emerald-300">Jenjang Sekolah Menengah Atas</span>
+                                </div>
                             </button>
                         </li>
                         <li class="pt-1">
@@ -1146,15 +1162,20 @@
                 <button onclick="closeSchoolModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer" aria-label="Tutup">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
-                <span id="modal-badge" class="inline-block bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full mb-2">
-                    Jenjang Pendidikan
-                </span>
-                <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-extrabold">
-                    Nama Sekolah
-                </h3>
-                <p id="modal-subtitle" class="text-emerald-200 text-sm mt-1">
-                    Subjudul Sekolah
-                </p>
+                <div class="flex items-center gap-4">
+                    <img id="modal-school-logo" src="https://placehold.co/96x96/047857/ffffff?text=LOGO" onerror="this.src='https://placehold.co/96x96/047857/ffffff?text=LOGO'" alt="Logo Unit Sekolah" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover bg-white border-2 border-amber-300 shadow-lg shrink-0">
+                    <div>
+                        <span id="modal-badge" class="inline-block bg-amber-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full mb-1.5">
+                            Jenjang Pendidikan
+                        </span>
+                        <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-extrabold">
+                            Nama Sekolah
+                        </h3>
+                        <p id="modal-subtitle" class="text-emerald-200 text-sm mt-1">
+                            Subjudul Sekolah
+                        </p>
+                    </div>
+                </div>
             </div>
 
             <div class="p-6 sm:p-8 space-y-6">
@@ -1524,13 +1545,34 @@
                                     <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold"><i class="fa-solid fa-book-quran"></i></span>
                                     <div>
                                         <h3 class="font-display font-bold text-base text-emerald-950">1. MTs Miftahun Najah</h3>
-                                        <p class="text-xs text-slate-500">Edit foto, profil, kepala madrasah, kuota & program</p>
+                                        <p class="text-xs text-slate-500">Upload logo, edit foto, profil, kepala madrasah, kuota & program</p>
                                     </div>
                                 </div>
                                 <form id="admin-mts-form" class="space-y-3.5">
+                                    <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5 space-y-2.5">
+                                        <label class="block text-xs font-bold text-emerald-950">
+                                            <i class="fa-solid fa-shield-halved mr-1 text-emerald-700"></i> Logo MTs Miftahun Najah (Upload File atau URL)
+                                        </label>
+                                        <div class="flex items-center gap-3">
+                                            <img id="preview-logo-mts" src="https://placehold.co/96x96/047857/ffffff?text=MTs" onerror="this.src='https://placehold.co/96x96/047857/ffffff?text=MTs'" alt="Preview Logo MTs" class="w-14 h-14 rounded-2xl object-cover bg-white border border-emerald-300 shadow-sm shrink-0">
+                                            <div class="flex-1 space-y-2 min-w-0">
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <label class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload Logo MTs</span>
+                                                        <input type="file" id="upload-logo-mts" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="handleSchoolLogoUpload('mts', event)" class="hidden">
+                                                    </label>
+                                                    <button type="button" onclick="resetSchoolLogo('mts')" class="text-xs font-semibold text-slate-600 hover:text-red-700 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 cursor-pointer transition">
+                                                        Reset Logo
+                                                    </button>
+                                                </div>
+                                                <input type="text" id="edit-mts-logo" oninput="syncLogoInputPreview('mts')" placeholder="Atau tempel URL / Data gambar logo MTs..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div>
                                         <label for="edit-mts-image" class="block text-xs font-bold text-slate-600 mb-1">
-                                            <i class="fa-solid fa-image mr-1 text-emerald-700"></i> URL Foto MTs Miftahun Najah
+                                            <i class="fa-solid fa-image mr-1 text-emerald-700"></i> URL Foto Banner MTs Miftahun Najah
                                         </label>
                                         <input type="url" id="edit-mts-image" placeholder="https://contoh.com/foto-mts.jpg" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
                                     </div>
@@ -1568,13 +1610,34 @@
                                     <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold"><i class="fa-solid fa-graduation-cap"></i></span>
                                     <div>
                                         <h3 class="font-display font-bold text-base text-emerald-950">2. SMA Islam As-Salsabila</h3>
-                                        <p class="text-xs text-slate-500">Edit foto, profil, kepala sekolah, kuota & program</p>
+                                        <p class="text-xs text-slate-500">Upload logo, edit foto, profil, kepala sekolah, kuota & program</p>
                                     </div>
                                 </div>
                                 <form id="admin-sma-form" class="space-y-3.5">
+                                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5">
+                                        <label class="block text-xs font-bold text-amber-950">
+                                            <i class="fa-solid fa-shield-halved mr-1 text-amber-600"></i> Logo SMA Islam As-Salsabila (Upload File atau URL)
+                                        </label>
+                                        <div class="flex items-center gap-3">
+                                            <img id="preview-logo-sma" src="https://placehold.co/96x96/064e3b/fbbf24?text=SMA" onerror="this.src='https://placehold.co/96x96/064e3b/fbbf24?text=SMA'" alt="Preview Logo SMA" class="w-14 h-14 rounded-2xl object-cover bg-white border border-amber-300 shadow-sm shrink-0">
+                                            <div class="flex-1 space-y-2 min-w-0">
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <label class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-xl cursor-pointer transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload Logo SMA</span>
+                                                        <input type="file" id="upload-logo-sma" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="handleSchoolLogoUpload('sma', event)" class="hidden">
+                                                    </label>
+                                                    <button type="button" onclick="resetSchoolLogo('sma')" class="text-xs font-semibold text-slate-600 hover:text-red-700 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 cursor-pointer transition">
+                                                        Reset Logo
+                                                    </button>
+                                                </div>
+                                                <input type="text" id="edit-sma-logo" oninput="syncLogoInputPreview('sma')" placeholder="Atau tempel URL / Data gambar logo SMA..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div>
                                         <label for="edit-sma-image" class="block text-xs font-bold text-slate-600 mb-1">
-                                            <i class="fa-solid fa-image mr-1 text-amber-600"></i> URL Foto SMA Islam As-Salsabila
+                                            <i class="fa-solid fa-image mr-1 text-amber-600"></i> URL Foto Banner SMA Islam As-Salsabila
                                         </label>
                                         <input type="url" id="edit-sma-image" placeholder="https://contoh.com/foto-sma.jpg" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
                                     </div>
@@ -1752,6 +1815,7 @@
                     kepsek: 'Kepala MTs Miftahun Najah',
                     kuota: 'Kuota 120 Siswa • Tahfidz',
                     headerBg: 'bg-emerald-900',
+                    logo: 'https://placehold.co/128x128/047857/ffffff?text=MTs',
                     image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80',
                     desc: 'MTs Miftahun Najah merupakan unit pendidikan tingkat menengah pertama di bawah naungan YPI Miftahun Najah. Mengintegrasikan Kurikulum Merdeka dengan kurikulum keagamaan Kementerian Agama serta pembiasaan ibadah harian agar siswa tumbuh menjadi remaja yang tangguh secara spiritual dan akademis.',
                     curriculum: [
@@ -1777,6 +1841,7 @@
                     kepsek: 'Kepala SMA Islam As-Salsabila',
                     kuota: 'Kuota 120 Siswa • MIPA/IPS',
                     headerBg: 'bg-emerald-950',
+                    logo: 'https://placehold.co/128x128/064e3b/fbbf24?text=SMA',
                     image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80',
                     desc: 'SMA Islam As-Salsabila hadir sebagai kelanjutan jenjang pendidikan menengah atas yang berfokus pada penguatan daya nalar kritis, penguasaan sains dan ilmu sosial, kecakapan bahasa asing, serta kepemimpinan Muslim muda yang siap melanjutkan ke Perguruan Tinggi Negeri, PTKIN, maupun dunia profesional.',
                     curriculum: [
@@ -1949,6 +2014,99 @@
             return digits || '6281234567890';
         }
 
+        function getSchoolLogoUrl(unitKey) {
+            const customLogo = siteState?.schools?.[unitKey]?.logo;
+            if (customLogo && String(customLogo).trim()) {
+                return String(customLogo).trim();
+            }
+            return defaultSiteState.schools[unitKey]?.logo || '';
+        }
+
+        function setImgSrcIfChanged(imgEl, targetSrc) {
+            if (!imgEl || !targetSrc) return;
+            if (imgEl.getAttribute('src') !== targetSrc) {
+                imgEl.src = targetSrc;
+            }
+        }
+
+        function applySchoolLogosToDOM() {
+            const mtsLogo = getSchoolLogoUrl('mts');
+            const smaLogo = getSchoolLogoUrl('sma');
+
+            setImgSrcIfChanged(document.getElementById('pill-logo-mts'), mtsLogo);
+            setImgSrcIfChanged(document.getElementById('pill-logo-sma'), smaLogo);
+            setImgSrcIfChanged(document.getElementById('mini-logo-mts'), mtsLogo);
+            setImgSrcIfChanged(document.getElementById('mini-logo-sma'), smaLogo);
+            setImgSrcIfChanged(document.getElementById('card-logo-mts'), mtsLogo);
+            setImgSrcIfChanged(document.getElementById('card-logo-sma'), smaLogo);
+            setImgSrcIfChanged(document.getElementById('footer-logo-mts'), mtsLogo);
+            setImgSrcIfChanged(document.getElementById('footer-logo-sma'), smaLogo);
+            setImgSrcIfChanged(document.getElementById('preview-logo-mts'), mtsLogo);
+            setImgSrcIfChanged(document.getElementById('preview-logo-sma'), smaLogo);
+        }
+
+        function syncLogoInputPreview(unitKey) {
+            const inputEl = document.getElementById(`edit-${unitKey}-logo`);
+            const previewEl = document.getElementById(`preview-logo-${unitKey}`);
+            if (!inputEl || !previewEl) return;
+            const val = inputEl.value.trim();
+            setImgSrcIfChanged(previewEl, val || (defaultSiteState.schools[unitKey]?.logo || ''));
+        }
+
+        function handleSchoolLogoUpload(unitKey, event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+
+            if (file.size > 1500000) {
+                showAdminToast('Ukuran file logo terlalu besar (maksimal 1,5 MB).');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e?.target?.result;
+                if (!dataUrl) return;
+
+                if (!siteState.schools) {
+                    siteState.schools = { mts: { ...defaultSiteState.schools.mts }, sma: { ...defaultSiteState.schools.sma } };
+                }
+                siteState.schools[unitKey] = {
+                    ...(siteState.schools[unitKey] || defaultSiteState.schools[unitKey]),
+                    logo: dataUrl
+                };
+
+                const inputEl = document.getElementById(`edit-${unitKey}-logo`);
+                if (inputEl) inputEl.value = dataUrl;
+
+                saveSiteState();
+                showAdminToast(`Logo ${unitKey === 'mts' ? 'MTs Miftahun Najah' : 'SMA Islam As-Salsabila'} berhasil diunggah!`);
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function resetSchoolLogo(unitKey) {
+            const defaultLogo = defaultSiteState.schools[unitKey]?.logo || '';
+            if (!siteState.schools) {
+                siteState.schools = { mts: { ...defaultSiteState.schools.mts }, sma: { ...defaultSiteState.schools.sma } };
+            }
+            siteState.schools[unitKey] = {
+                ...(siteState.schools[unitKey] || defaultSiteState.schools[unitKey]),
+                logo: defaultLogo
+            };
+            const inputEl = document.getElementById(`edit-${unitKey}-logo`);
+            if (inputEl) inputEl.value = defaultLogo;
+            saveSiteState();
+            showAdminToast(`Logo ${unitKey === 'mts' ? 'MTs Miftahun Najah' : 'SMA Islam As-Salsabila'} dikembalikan ke bawaan.`);
+        }
+
+        Object.assign(window, {
+            handleSchoolLogoUpload,
+            resetSchoolLogo,
+            syncLogoInputPreview
+        });
+
         function applySiteStateToDOM() {
             const id = siteState.identitas;
             const waIntl = formatWAInternational(id.wa);
@@ -2038,6 +2196,7 @@
             document.getElementById('sma-card-kepsek').textContent = sma.kepsek;
             document.getElementById('sma-card-kuota').textContent = sma.kuota;
 
+            applySchoolLogosToDOM();
             renderAgendaStrip();
             renderNews(currentNewsFilter);
         }
@@ -2246,6 +2405,7 @@
             const data = siteState.schools[key];
             if (!data) return;
 
+            setImgSrcIfChanged(document.getElementById('modal-school-logo'), getSchoolLogoUrl(key));
             document.getElementById('modal-badge').textContent = data.badge;
             document.getElementById('modal-title').textContent = data.title;
             document.getElementById('modal-subtitle').textContent = data.subtitle;
@@ -2717,6 +2877,7 @@
             setVal('admin-ppdb-announcement-input', annTextEl ? annTextEl.textContent.trim() : 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!');
 
             const mts = siteState.schools?.mts || defaultSiteState.schools.mts;
+            setVal('edit-mts-logo', mts.logo || defaultSiteState.schools.mts.logo || '');
             setVal('edit-mts-image', mts.image || '');
             setVal('edit-mts-kepsek', mts.kepsek || '');
             setVal('edit-mts-kuota', mts.kuota || '');
@@ -2725,12 +2886,14 @@
             setVal('edit-mts-fac', Array.isArray(mts.facilities) ? mts.facilities.join('\n') : '');
 
             const sma = siteState.schools?.sma || defaultSiteState.schools.sma;
+            setVal('edit-sma-logo', sma.logo || defaultSiteState.schools.sma.logo || '');
             setVal('edit-sma-image', sma.image || '');
             setVal('edit-sma-kepsek', sma.kepsek || '');
             setVal('edit-sma-kuota', sma.kuota || '');
             setVal('edit-sma-desc', sma.desc || '');
             setVal('edit-sma-curr', Array.isArray(sma.curriculum) ? sma.curriculum.join('\n') : '');
             setVal('edit-sma-fac', Array.isArray(sma.facilities) ? sma.facilities.join('\n') : '');
+            applySchoolLogosToDOM();
         }
 
         function initAdminFormHandlers() {
@@ -2830,6 +2993,7 @@
                     const curMts = siteState.schools.mts || defaultSiteState.schools.mts;
                     siteState.schools.mts = {
                         ...curMts,
+                        logo: document.getElementById('edit-mts-logo')?.value.trim() || curMts.logo || defaultSiteState.schools.mts.logo,
                         image: document.getElementById('edit-mts-image')?.value.trim() || defaultSiteState.schools.mts.image,
                         kepsek: document.getElementById('edit-mts-kepsek')?.value.trim() || curMts.kepsek,
                         kuota: document.getElementById('edit-mts-kuota')?.value.trim() || curMts.kuota,
@@ -2839,7 +3003,7 @@
                     };
                     saveSiteState();
                     populateAdminForms();
-                    showAdminToast('Profil & foto MTs Miftahun Najah berhasil disimpan!');
+                    showAdminToast('Logo, profil & foto MTs Miftahun Najah berhasil disimpan!');
                 });
             }
 
@@ -2852,6 +3016,7 @@
                     const curSma = siteState.schools.sma || defaultSiteState.schools.sma;
                     siteState.schools.sma = {
                         ...curSma,
+                        logo: document.getElementById('edit-sma-logo')?.value.trim() || curSma.logo || defaultSiteState.schools.sma.logo,
                         image: document.getElementById('edit-sma-image')?.value.trim() || defaultSiteState.schools.sma.image,
                         kepsek: document.getElementById('edit-sma-kepsek')?.value.trim() || curSma.kepsek,
                         kuota: document.getElementById('edit-sma-kuota')?.value.trim() || curSma.kuota,
@@ -2861,7 +3026,7 @@
                     };
                     saveSiteState();
                     populateAdminForms();
-                    showAdminToast('Profil & foto SMA Islam As-Salsabila berhasil disimpan!');
+                    showAdminToast('Logo, profil & foto SMA Islam As-Salsabila berhasil disimpan!');
                 });
             }
 
