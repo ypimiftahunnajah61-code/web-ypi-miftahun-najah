@@ -1789,6 +1789,111 @@
             setImgSrcIfChanged(document.getElementById('preview-logo-sma'), smaLogo);
         }
 
+        function renderAgendaStrip() {
+            const agenda = siteState.agendaStrip || defaultSiteState.agendaStrip;
+            const headingEl = document.getElementById('agenda-strip-heading');
+            const subtextEl = document.getElementById('main-announcement-subtext');
+            const ctaLabelEl = document.getElementById('agenda-cta-label');
+            const ctaLinkEl = document.getElementById('agenda-cta-link');
+            const cardsGridEl = document.getElementById('agenda-cards-grid');
+
+            if (headingEl) headingEl.textContent = agenda.heading || defaultSiteState.agendaStrip.heading;
+            if (subtextEl) subtextEl.textContent = agenda.subtext || defaultSiteState.agendaStrip.subtext;
+            if (ctaLabelEl) ctaLabelEl.textContent = agenda.ctaLabel || defaultSiteState.agendaStrip.ctaLabel;
+            if (ctaLinkEl) ctaLinkEl.href = (agenda.ctaLink || '#ppdb').trim() || '#ppdb';
+
+            if (!cardsGridEl) return;
+            const items = Array.isArray(agenda.items) && agenda.items.length
+                ? agenda.items
+                : defaultSiteState.agendaStrip.items;
+
+            cardsGridEl.innerHTML = items.slice(0, 3).map((item, idx) => {
+                const isGold = (item.theme || (idx === 0 ? 'gold' : 'emerald')) === 'gold';
+                const badgeClass = isGold
+                    ? 'bg-amber-400 text-emerald-950'
+                    : 'bg-emerald-700 text-white';
+                const tagClass = isGold
+                    ? 'text-amber-300'
+                    : 'text-emerald-300';
+
+                return `
+                    <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl flex items-center gap-4">
+                        <div class="${badgeClass} rounded-xl px-3 py-2 text-center shrink-0 min-w-[64px]">
+                            <span class="block text-lg font-extrabold leading-none">${item.day || ''}</span>
+                            <span class="block text-[11px] font-bold uppercase mt-1">${item.month || ''}</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-semibold ${tagClass} uppercase">${item.tag || ''}</span>
+                            <h4 class="font-bold text-sm text-white mt-0.5">${item.title || ''}</h4>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAdminAgendaForm() {
+            const agenda = siteState.agendaStrip || defaultSiteState.agendaStrip;
+            const headingInput = document.getElementById('agenda-heading-input');
+            const subtextInput = document.getElementById('agenda-subtext-input');
+            const ctaLabelInput = document.getElementById('agenda-cta-label-input');
+            const ctaLinkInput = document.getElementById('agenda-cta-link-input');
+            const containerEl = document.getElementById('admin-agenda-items-container');
+
+            if (headingInput) headingInput.value = agenda.heading || defaultSiteState.agendaStrip.heading;
+            if (subtextInput) subtextInput.value = agenda.subtext || defaultSiteState.agendaStrip.subtext;
+            if (ctaLabelInput) ctaLabelInput.value = agenda.ctaLabel || defaultSiteState.agendaStrip.ctaLabel;
+            if (ctaLinkInput) ctaLinkInput.value = agenda.ctaLink || defaultSiteState.agendaStrip.ctaLink;
+
+            if (!containerEl) return;
+            const items = Array.isArray(agenda.items) && agenda.items.length
+                ? agenda.items
+                : defaultSiteState.agendaStrip.items;
+
+            containerEl.innerHTML = items.slice(0, 3).map((item, idx) => `
+                <div class="bg-emerald-900/60 border border-emerald-800 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-amber-300">Kartu Agenda #${idx + 1}</span>
+                        <select id="agenda-item-theme-${idx}" class="px-2.5 py-1 rounded-lg bg-emerald-950 border border-emerald-700 text-xs text-white outline-none">
+                            <option value="gold" ${(item.theme || (idx === 0 ? 'gold' : 'emerald')) === 'gold' ? 'selected' : ''}>Badge Emas</option>
+                            <option value="emerald" ${(item.theme || (idx === 0 ? 'gold' : 'emerald')) === 'emerald' ? 'selected' : ''}>Badge Hijau</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="agenda-item-day-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Tanggal</label>
+                            <input type="text" id="agenda-item-day-${idx}" value="${item.day || ''}" required placeholder="15" class="w-full px-3 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-700 text-white text-sm font-bold outline-none">
+                        </div>
+                        <div>
+                            <label for="agenda-item-month-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Bulan</label>
+                            <input type="text" id="agenda-item-month-${idx}" value="${item.month || ''}" required placeholder="Jan" class="w-full px-3 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-700 text-white text-sm font-bold outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="agenda-item-tag-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Kategori / Label</label>
+                        <input type="text" id="agenda-item-tag-${idx}" value="${item.tag || ''}" required class="w-full px-3 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-700 text-amber-200 text-xs font-semibold outline-none">
+                    </div>
+                    <div>
+                        <label for="agenda-item-title-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Judul Agenda</label>
+                        <input type="text" id="agenda-item-title-${idx}" value="${item.title || ''}" required class="w-full px-3 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-700 text-white text-sm font-semibold outline-none">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAgendaEditorFromPage() {
+            if (!isAdminLoggedIn()) {
+                handleAdminAccess();
+                return;
+            }
+            openAdminDashboard();
+            switchAdminTab('berita');
+            renderAdminAgendaForm();
+            const cardBox = document.getElementById('admin-agenda-card-box');
+            if (cardBox) {
+                cardBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
         function syncLogoInputPreview(unitKey) {
             const inputEl = document.getElementById(`edit-${unitKey}-logo`);
             const previewEl = document.getElementById(`preview-logo-${unitKey}`);
@@ -1924,9 +2029,12 @@
                     mtsImgEl.src = targetMtsSrc;
                 }
             }
-            document.getElementById('mts-card-desc').textContent = mts.desc;
-            document.getElementById('mts-card-kepsek').textContent = mts.kepsek;
-            document.getElementById('mts-card-kuota').textContent = mts.kuota;
+            const mtsDescEl = document.getElementById('mts-card-desc');
+            if (mtsDescEl) mtsDescEl.textContent = mts.desc;
+            const mtsKepsekEl = document.getElementById('mts-card-kepsek');
+            if (mtsKepsekEl) mtsKepsekEl.textContent = mts.kepsek;
+            const mtsKuotaEl = document.getElementById('mts-card-kuota');
+            if (mtsKuotaEl) mtsKuotaEl.textContent = mts.kuota;
 
             const sma = siteState.schools.sma;
             const smaImgEl = document.getElementById('sma-card-image');
@@ -1936,9 +2044,12 @@
                     smaImgEl.src = targetSmaSrc;
                 }
             }
-            document.getElementById('sma-card-desc').textContent = sma.desc;
-            document.getElementById('sma-card-kepsek').textContent = sma.kepsek;
-            document.getElementById('sma-card-kuota').textContent = sma.kuota;
+            const smaDescEl = document.getElementById('sma-card-desc');
+            if (smaDescEl) smaDescEl.textContent = sma.desc;
+            const smaKepsekEl = document.getElementById('sma-card-kepsek');
+            if (smaKepsekEl) smaKepsekEl.textContent = sma.kepsek;
+            const smaKuotaEl = document.getElementById('sma-card-kuota');
+            if (smaKuotaEl) smaKuotaEl.textContent = sma.kuota;
 
             applySchoolLogosToDOM();
             renderAgendaStrip();
@@ -2603,6 +2714,38 @@
         }
 
         function initAdminFormHandlers() {
+            const adminAgendaForm = document.getElementById('admin-agenda-form');
+            if (adminAgendaForm && !adminAgendaForm.dataset.bound) {
+                adminAgendaForm.dataset.bound = 'true';
+                adminAgendaForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const prevAgenda = siteState.agendaStrip || defaultSiteState.agendaStrip;
+                    const updatedItems = [0, 1, 2].map((idx) => {
+                        const prevItem = (prevAgenda.items && prevAgenda.items[idx]) || defaultSiteState.agendaStrip.items[idx];
+                        return {
+                            day: (document.getElementById(`agenda-item-day-${idx}`)?.value || '').trim() || prevItem.day,
+                            month: (document.getElementById(`agenda-item-month-${idx}`)?.value || '').trim() || prevItem.month,
+                            tag: (document.getElementById(`agenda-item-tag-${idx}`)?.value || '').trim() || prevItem.tag,
+                            title: (document.getElementById(`agenda-item-title-${idx}`)?.value || '').trim() || prevItem.title,
+                            theme: document.getElementById(`agenda-item-theme-${idx}`)?.value || prevItem.theme || 'emerald'
+                        };
+                    });
+
+                    siteState.agendaStrip = {
+                        heading: (document.getElementById('agenda-heading-input')?.value || '').trim() || defaultSiteState.agendaStrip.heading,
+                        subtext: (document.getElementById('agenda-subtext-input')?.value || '').trim() || defaultSiteState.agendaStrip.subtext,
+                        ctaLabel: (document.getElementById('agenda-cta-label-input')?.value || '').trim() || defaultSiteState.agendaStrip.ctaLabel,
+                        ctaLink: (document.getElementById('agenda-cta-link-input')?.value || '').trim() || '#ppdb',
+                        items: updatedItems
+                    };
+
+                    setPPDBAnnouncement(siteState.agendaStrip.subtext, true);
+                    saveSiteState();
+                    renderAdminAgendaForm();
+                    showAdminToast('Pengumuman utama & agenda terdekat berhasil disimpan!');
+                });
+            }
+
             const adminIdentitasForm = document.getElementById('admin-identitas-form');
             if (adminIdentitasForm && !adminIdentitasForm.dataset.bound) {
                 adminIdentitasForm.dataset.bound = 'true';
