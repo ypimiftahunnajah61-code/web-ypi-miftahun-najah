@@ -133,6 +133,7 @@
                     <a href="#profil" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Profil Yayasan</a>
                     <a href="#unit-sekolah" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Unit Sekolah</a>
                     <a href="#program" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Program Unggulan</a>
+                    <a href="#galeri" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Galeri</a>
                     <a href="#berita" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Berita & Agenda</a>
                     <a href="#kontak" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">Kontak</a>
                     <button id="header-admin-btn" onclick="handleAdminAccess()" class="px-3 py-2 rounded-lg text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition flex items-center gap-1.5 cursor-pointer" title="Kelola Konten Website">
@@ -167,6 +168,7 @@
                 <a href="#profil" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50">Profil Yayasan</a>
                 <a href="#unit-sekolah" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50">Unit Sekolah (MTs & SMA)</a>
                 <a href="#program" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50">Program Unggulan</a>
+                <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50">Galeri Kegiatan Sekolah</a>
                 <a href="#berita" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50">Berita & Agenda</a>
                 <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50">Kontak & Lokasi</a>
                 <button onclick="handleAdminAccess(); document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('menu-icon').classList.replace('fa-xmark', 'fa-bars');" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 flex items-center gap-2">
@@ -312,415 +314,41 @@
         </div>
     </section>
 
-    <!-- Statistik Singkat (Floating Bar) -->
-    <section class="relative z-20 -mt-8 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-100 p-6 sm:p-8">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
-                <div class="flex items-center gap-4 pt-2 sm:pt-0">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-users text-xl sm:text-2xl"></i>
-                    </div>
-                    <div>
-                        <p id="stat-val-1" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="850">850+</p>
-                        <p id="stat-lbl-1" class="text-xs sm:text-sm text-slate-500 font-medium">Peserta Didik Aktif</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-4 pt-4 sm:pt-0 sm:pl-6">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-chalkboard-user text-xl sm:text-2xl"></i>
-                    </div>
-                    <div>
-                        <p id="stat-val-2" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="65">65+</p>
-                        <p id="stat-lbl-2" class="text-xs sm:text-sm text-slate-500 font-medium">Guru & Asatidz Kompeten</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-4 pt-4 lg:pt-0 lg:pl-6">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-futbol text-xl sm:text-2xl"></i>
-                    </div>
-                    <div>
-                        <p id="stat-val-3" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="18">18+</p>
-                        <p id="stat-lbl-3" class="text-xs sm:text-sm text-slate-500 font-medium">Ekstrakurikuler & Minat</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-4 pt-4 lg:pt-0 sm:pl-6">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-trophy text-xl sm:text-2xl"></i>
-                    </div>
-                    <div>
-                        <p id="stat-val-4" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950" data-target="120">120+</p>
-                        <p id="stat-lbl-4" class="text-xs sm:text-sm text-slate-500 font-medium">Prestasi Akademik & Seni</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Profil Yayasan & Visi Misi -->
-    <section id="profil" class="py-20 sm:py-24 bg-slate-50">
+    <!-- Galeri Kegiatan Sekolah -->
+    <section id="galeri" class="py-20 bg-white border-t border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Column: Story -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
-                        <i class="fa-solid fa-landmark"></i>
-                        <span>Tentang Yayasan</span>
-                    </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-                        Dedikasi Membangun Peradaban Melalui Pendidikan Islam Terpadu
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-images"></i>
+                        <span>Dokumentasi Visual</span>
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+                        Galeri Kegiatan Sekolah
                     </h2>
-                    <p id="profil-desc-1" class="text-slate-600 leading-relaxed">
-                        <strong>Yayasan Pendidikan Islam (YPI) Miftahun Najah</strong> hadir sebagai wujud kepedulian terhadap kebutuhan masyarakat akan lembaga pendidikan berkualitas yang menyeimbangkan kecerdasan intelektual (IPTEK) dan kedalaman spiritual (IMTAQ).
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                        Potret aktivitas pembelajaran, pembinaan keagamaan, dan prestasi siswa MTs Miftahun Najah & SMA Islam As-Salsabila.
                     </p>
-                    <p id="profil-desc-2" class="text-slate-600 leading-relaxed">
-                        Berlokasi di lingkungan yang kondusif dan religius di Sindang Jaya, Tangerang, YPI Miftahun Najah mengelola jenjang pendidikan menengah pertama melalui <strong>MTs Miftahun Najah</strong> serta jenjang menengah atas melalui <strong>SMA Islam As-Salsabila</strong> dengan pembinaan karakter Islami yang berkesinambungan.
-                    </p>
-
-                    <!-- Sambutan Ketua Yayasan Card -->
-                    <div class="bg-white p-5 rounded-2xl border-l-4 border-amber-500 shadow-sm space-y-2">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-emerald-900 text-amber-400 flex items-center justify-center font-bold shrink-0">
-                                <i class="fa-solid fa-user-tie"></i>
-                            </div>
-                            <div>
-                                <h4 id="sambutan-nama" class="font-bold text-slate-900 text-sm">Pimpinan & Ketua Yayasan</h4>
-                                <p id="sambutan-jabatan" class="text-xs text-emerald-700 font-semibold">Ketua YPI Miftahun Najah</p>
-                            </div>
-                        </div>
-                        <p id="sambutan-teks" class="text-xs sm:text-sm text-slate-600 italic leading-relaxed">
-                            "Kami berkomitmen menghadirkan lingkungan belajar yang amanah, mendidik dengan keteladanan, serta menyiapkan putra-putri Bapak/Ibu menjadi generasi yang cerdas akalnya dan mulia akhlaknya."
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                        <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-check"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Kurikulum Terintegrasi</h4>
-                                <p class="text-xs text-slate-500 mt-1">Kurikulum Merdeka dipadukan dengan muatan kepesantrenan & Tahfidz.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
-                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-heart"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-sm">Pembinaan Adab & Akhlak</h4>
-                                <p class="text-xs text-slate-500 mt-1">Pembiasaan ibadah harian, shalat berjamaah, dan keteladanan.</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
-                <!-- Right Column: Visi & Misi Cards -->
-                <div class="lg:col-span-6 space-y-6">
-                    <!-- Visi Card -->
-                    <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 text-white rounded-3xl p-7 sm:p-8 shadow-xl relative overflow-hidden">
-                        <div class="absolute right-4 bottom-2 text-emerald-700/30 text-7xl pointer-events-none">
-                            <i class="fa-solid fa-quote-right"></i>
-                        </div>
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-bold">
-                                <i class="fa-solid fa-eye"></i>
-                            </span>
-                            <h3 class="font-display text-xl font-bold text-amber-300">Visi Yayasan</h3>
-                        </div>
-                        <p class="text-emerald-50 text-base sm:text-lg font-medium leading-relaxed relative z-10">
-                            "Terwujudnya lembaga pendidikan Islam yang unggul dalam prestasi akademik dan non-akademik, berlandaskan iman dan taqwa, berakhlakul karimah, serta mampu bersaing di era global."
-                        </p>
-                    </div>
-
-                    <!-- Misi Card -->
-                    <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg border border-slate-200/80">
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
-                                <i class="fa-solid fa-bullseye"></i>
-                            </span>
-                            <h3 class="font-display text-xl font-bold text-slate-900">Misi Utama</h3>
-                        </div>
-                        <ul class="space-y-3.5 text-sm sm:text-base text-slate-600">
-                            <li class="flex items-start gap-3">
-                                <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                                <span>Menyelenggarakan pendidikan berkualitas pada jenjang MTs dan SMA yang berorientasi pada pengembangan potensi peserta didik.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                                <span>Menanamkan nilai-nilai Al-Qur'an, Hadits, serta pembiasaan ibadah dan akhlak mulia dalam kehidupan sehari-hari.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="w-6 h-6 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                                <span>Mengembangkan keterampilan literasi digital, bahasa asing, dan kepemimpinan siswa untuk siap melanjutkan ke jenjang lebih tinggi.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Unit Sekolah (MTs Miftahun Najah & SMA Islam As-Salsabila) -->
-    <section id="unit-sekolah" class="py-20 sm:py-24 bg-white border-y border-slate-200/80 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
-                    <i class="fa-solid fa-school-flag"></i>
-                    <span>Unit Pendidikan Kami</span>
-                </span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    Dua Jenjang Pendidikan dalam Satu Naungan
-                </h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    Pilih dan pelajari profil lengkap masing-masing unit sekolah di bawah naungan YPI Miftahun Najah.
-                </p>
-
-                <!-- Interactive Filter/Tab Switcher -->
-                <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl mt-8 border border-slate-200">
-                    <button id="tab-all" onclick="selectSchoolUnit('all')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-800 text-white shadow cursor-pointer">
-                        Bandingkan Semua
+                <!-- Galeri Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterGallery('Semua')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-800 text-white shadow transition cursor-pointer">
+                        Semua
                     </button>
-                    <button id="tab-mts" onclick="selectSchoolUnit('mts')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-emerald-900 cursor-pointer">
+                    <button onclick="filterGallery('Yayasan')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition cursor-pointer">
+                        Yayasan
+                    </button>
+                    <button onclick="filterGallery('MTs Miftahun Najah')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition cursor-pointer">
                         MTs Miftahun Najah
                     </button>
-                    <button id="tab-sma" onclick="selectSchoolUnit('sma')" class="unit-tab px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-emerald-900 cursor-pointer">
+                    <button onclick="filterGallery('SMA Islam As-Salsabila')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 transition cursor-pointer">
                         SMA Islam As-Salsabila
                     </button>
                 </div>
             </div>
 
-            <!-- Cards Grid -->
-            <div id="schools-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
-                <!-- CARD 1: MTs Miftahun Najah -->
-                <div id="card-mts" class="bg-slate-50 rounded-3xl border-2 border-emerald-700/20 hover:border-emerald-600 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-                    <div class="relative h-56 bg-emerald-900 overflow-hidden">
-                        <img id="mts-card-image" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" 
-                             onerror="this.src='https://placehold.co/800x450/047857/ffffff?text=MTs+Miftahun+Najah'"
-                             alt="MTs Miftahun Najah" 
-                             class="w-full h-full object-cover opacity-85">
-                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent"></div>
-                        <div class="absolute top-4 left-4 flex gap-2">
-                            <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-                                Jenjang SMP / MTs
-                            </span>
-                            <span class="bg-white/95 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full shadow">
-                                Kemenag RI
-                            </span>
-                        </div>
-                        <div class="absolute bottom-4 left-6 right-6">
-                            <div class="flex items-center gap-3">
-                                <img id="card-logo-mts" src="https://placehold.co/96x96/047857/ffffff?text=MTs" onerror="this.src='https://placehold.co/96x96/047857/ffffff?text=MTs'" alt="Logo MTs Miftahun Najah" class="w-12 h-12 rounded-2xl object-cover bg-white border-2 border-amber-300/80 shadow-md shrink-0">
-                                <div class="min-w-0">
-                                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white truncate">
-                                        MTs Miftahun Najah
-                                    </h3>
-                                    <p class="text-emerald-200 text-sm mt-0.5">
-                                        Madrasah Tsanawiyah Unggulan Berbasis Karakter & Tahfidz
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
-                        <div class="space-y-5">
-                            <p id="mts-card-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                                MTs Miftahun Najah membekali siswa usia remaja awal dengan pondasi aqidah yang kokoh, kemampuan membaca & menghafal Al-Qur'an, serta penguasaan mata pelajaran umum dan teknologi informasi.
-                            </p>
-
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
-                                    <span class="text-xs text-slate-400 block">Kepala Madrasah</span>
-                                    <span id="mts-card-kepsek" class="font-bold text-sm text-emerald-900">Kepala MTs Miftahun Najah</span>
-                                </div>
-                                <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
-                                    <span class="text-xs text-slate-400 block">Kuota & Program</span>
-                                    <span id="mts-card-kuota" class="font-bold text-sm text-emerald-900">Kuota 120 Siswa • Tahfidz</span>
-                                </div>
-                            </div>
-
-                            <div>
-                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Fokus & Fasilitas Utama:</h4>
-                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Pembiasaan Shalat Dhuha & Dzuhur</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Lab Komputer & Multimedia</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Pramuka, Marawis & Hadroh</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> Bimbingan Olimpiade Sains</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
-                            <button onclick="openSchoolModal('mts')" class="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-50 text-emerald-800 border-2 border-emerald-700 font-bold py-3 px-4 rounded-xl transition cursor-pointer">
-                                <i class="fa-solid fa-circle-info"></i>
-                                <span>Detail Profil MTs</span>
-                            </button>
-                            <button onclick="selectPPDBUnit('MTs Miftahun Najah')" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl shadow transition cursor-pointer">
-                                <i class="fa-solid fa-user-plus"></i>
-                                <span>Daftar ke MTs</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CARD 2: SMA Islam As-Salsabila -->
-                <div id="card-sma" class="bg-slate-50 rounded-3xl border-2 border-amber-500/30 hover:border-amber-500 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-                    <div class="relative h-56 bg-emerald-950 overflow-hidden">
-                        <img id="sma-card-image" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" 
-                             onerror="this.src='https://placehold.co/800x450/064e3b/fbbf24?text=SMA+Islam+As-Salsabila'"
-                             alt="SMA Islam As-Salsabila" 
-                             class="w-full h-full object-cover opacity-85">
-                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent"></div>
-                        <div class="absolute top-4 left-4 flex gap-2">
-                            <span class="bg-amber-500 text-emerald-950 text-xs font-bold px-3 py-1 rounded-full shadow">
-                                Jenjang SMA
-                            </span>
-                            <span class="bg-white/95 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full shadow">
-                                Kemendikbudristek
-                            </span>
-                        </div>
-                        <div class="absolute bottom-4 left-6 right-6">
-                            <div class="flex items-center gap-3">
-                                <img id="card-logo-sma" src="https://placehold.co/96x96/064e3b/fbbf24?text=SMA" onerror="this.src='https://placehold.co/96x96/064e3b/fbbf24?text=SMA'" alt="Logo SMA Islam As-Salsabila" class="w-12 h-12 rounded-2xl object-cover bg-white border-2 border-amber-400 shadow-md shrink-0">
-                                <div class="min-w-0">
-                                    <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white truncate">
-                                        SMA Islam As-Salsabila
-                                    </h3>
-                                    <p class="text-amber-200 text-sm mt-0.5">
-                                        Sekolah Menengah Atas Islam Modern, Kritis & Siap Kuliah
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
-                        <div class="space-y-5">
-                            <p id="sma-card-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                                SMA Islam As-Salsabila mempersiapkan generasi muda Muslim yang berpikir kritis, menguasai sains dan sosial, cakap berbahasa asing, serta siap melangkah ke Perguruan Tinggi Negeri/Swasta maupun dunia kerja.
-                            </p>
-
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
-                                    <span class="text-xs text-slate-400 block">Kepala Sekolah</span>
-                                    <span id="sma-card-kepsek" class="font-bold text-sm text-emerald-900">Kepala SMA Islam As-Salsabila</span>
-                                </div>
-                                <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
-                                    <span class="text-xs text-slate-400 block">Kuota & Program</span>
-                                    <span id="sma-card-kuota" class="font-bold text-sm text-emerald-900">Kuota 120 Siswa • MIPA/IPS</span>
-                                </div>
-                            </div>
-
-                            <div>
-                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Fokus & Fasilitas Utama:</h4>
-                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> Lab IPA & Lab Komputer Modern</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> English & Arabic Club</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> Rohis, Paskibra, Futsal & Jurnalistik</li>
-                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-600"></i> Klinik Persiapan Masuk PTN/PTKIN</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
-                            <button onclick="openSchoolModal('sma')" class="flex-1 inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-emerald-900 border-2 border-amber-500 font-bold py-3 px-4 rounded-xl transition cursor-pointer">
-                                <i class="fa-solid fa-circle-info text-amber-600"></i>
-                                <span>Detail Profil SMA</span>
-                            </button>
-                            <button onclick="selectPPDBUnit('SMA Islam As-Salsabila')" class="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-emerald-950 font-bold py-3 px-4 rounded-xl shadow transition cursor-pointer">
-                                <i class="fa-solid fa-user-plus"></i>
-                                <span>Daftar ke SMA</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Program Unggulan Yayasan -->
-    <section id="program" class="py-20 bg-slate-50 islamic-light-pattern">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
-                    <i class="fa-solid fa-gem"></i>
-                    <span>Keunggulan Pendidikan</span>
-                </span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    Program Unggulan YPI Miftahun Najah
-                </h2>
-                <p class="text-slate-600 mt-3">
-                    Diterapkan secara berjenjang di MTs Miftahun Najah maupun SMA Islam As-Salsabila untuk membentuk lulusan yang utuh.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-book-open-reader"></i>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Tahsin & Tahfidz Al-Qur'an</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Pembelajaran baca tulis Al-Qur'an bersanad serta target hafalan Juz 30 dan surat-surat pilihan dengan pendampingan halaqah rutin.
-                    </p>
-                </div>
-
-                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-mosque"></i>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Pembiasaan Ibadah & Adab</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Program shalat Dhuha bersama, Dzuhur berjamaah, dzikir pagi, kultum siswa, serta penanaman sopan santun terhadap guru dan orang tua.
-                    </p>
-                </div>
-
-                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Literasi Digital & Sains</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Penguasaan perangkat lunak perkantoran, dasar pemrograman, praktikum laboratorium sains, serta pemanfaatan teknologi secara bijak.
-                    </p>
-                </div>
-
-                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-language"></i>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Bilingual (Arab & Inggris)</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Penguatan kosakata harian, percakapan (Muhadatsah & Conversation), dan pidato tiga bahasa (Indonesia, Arab, Inggris).
-                    </p>
-                </div>
-
-                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-people-group"></i>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Kepemimpinan & Organisasi</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Melatih jiwa kepemimpinan dan tanggung jawab melalui OSIS, Pramuka, Latihan Dasar Kepemimpinan Siswa (LDKS), dan bakti sosial.
-                    </p>
-                </div>
-
-                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Bimbingan Studi Lanjut</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Pendampingan khusus bagi kelas IX MTs menuju jenjang SMA/MA favorit, serta kelas XII SMA menuju PTN, PTKIN, dan sekolah kedinasan.
-                    </p>
-                </div>
-            </div>
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
@@ -1296,6 +924,10 @@
                         <i class="fa-solid fa-newspaper"></i>
                         <span>2. Berita & Agenda</span>
                     </button>
+                    <button onclick="switchAdminTab('galeri')" id="admin-tab-btn-galeri" class="admin-tab-btn whitespace-nowrap px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-emerald-800 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-images"></i>
+                        <span>Galeri Kegiatan</span>
+                    </button>
                     <button onclick="switchAdminTab('sekolah')" id="admin-tab-btn-sekolah" class="admin-tab-btn whitespace-nowrap px-4 py-3.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-emerald-800 flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-school"></i>
                         <span>3. Profil MTs & SMA</span>
@@ -1511,6 +1143,27 @@
                                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">URL Gambar (Opsional)</label>
                                         <input type="url" id="news-input-image" placeholder="Kosongkan untuk gambar islami default" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
                                     </div>
+                                    <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5 space-y-2.5">
+                                        <label class="block text-xs font-bold text-emerald-950">
+                                            <i class="fa-solid fa-camera mr-1 text-emerald-700"></i> Foto Kegiatan Berita (Upload dari HP/PC atau URL)
+                                        </label>
+                                        <div class="flex items-center gap-3">
+                                            <img id="preview-news-image" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/160x100/064e3b/ffffff?text=Berita'" alt="Preview Foto Berita" class="w-20 h-14 rounded-xl object-cover bg-white border border-emerald-300 shadow-sm shrink-0">
+                                            <div class="flex-1 space-y-2 min-w-0">
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <label class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload Foto</span>
+                                                        <input type="file" id="upload-news-image" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleActivityImageUpload('news', event)" class="hidden">
+                                                    </label>
+                                                    <button type="button" onclick="resetActivityPhotoField('news')" class="text-xs font-semibold text-slate-600 hover:text-red-700 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 cursor-pointer transition">
+                                                        Reset Foto
+                                                    </button>
+                                                </div>
+                                                <input type="text" id="news-input-image-url" oninput="syncActivityPhotoPreview('news')" placeholder="Atau tempel URL / Data gambar kegiatan..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div>
                                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ringkasan Isi Berita *</label>
                                         <textarea id="news-input-excerpt" rows="3" required placeholder="Tuliskan ringkasan informasi..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none"></textarea>
@@ -1532,6 +1185,73 @@
                                     <span id="admin-news-count" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">0 Berita</span>
                                 </div>
                                 <div id="admin-news-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB KELOLA GALERI KEGIATAN SEKOLAH -->
+                    <div id="admin-panel-galeri" class="admin-panel hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
+                                <h3 id="gallery-form-title" class="font-display font-bold text-lg text-slate-900 mb-4">Tambah Foto Galeri Kegiatan</h3>
+                                <form id="admin-gallery-form" class="space-y-3.5">
+                                    <input type="hidden" id="edit-gallery-id" value="">
+                                    <div>
+                                        <label for="gallery-input-title" class="block text-xs font-bold uppercase text-slate-600 mb-1">Judul / Keterangan Kegiatan *</label>
+                                        <input type="text" id="gallery-input-title" required placeholder="Contoh: Peringatan Hari Santri & Khataman Al-Qur'an" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="gallery-input-category" class="block text-xs font-bold uppercase text-slate-600 mb-1">Unit / Kategori *</label>
+                                            <select id="gallery-input-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-emerald-600 outline-none">
+                                                <option value="Yayasan">Yayasan</option>
+                                                <option value="MTs Miftahun Najah">MTs Miftahun Najah</option>
+                                                <option value="SMA Islam As-Salsabila">SMA Islam As-Salsabila</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="gallery-input-date" class="block text-xs font-bold uppercase text-slate-600 mb-1">Tanggal *</label>
+                                            <input type="text" id="gallery-input-date" required placeholder="Contoh: 05 Desember 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                        </div>
+                                    </div>
+                                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5">
+                                        <label class="block text-xs font-bold text-amber-950">
+                                            <i class="fa-solid fa-camera mr-1 text-amber-600"></i> Foto Kegiatan (Upload dari HP/PC atau URL) *
+                                        </label>
+                                        <div class="flex items-center gap-3">
+                                            <img id="preview-gallery-image" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/160x100/064e3b/fbbf24?text=Galeri'" alt="Preview Foto Galeri" class="w-20 h-14 rounded-xl object-cover bg-white border border-amber-300 shadow-sm shrink-0">
+                                            <div class="flex-1 space-y-2 min-w-0">
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <label class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-extrabold px-3 py-1.5 rounded-xl cursor-pointer transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload Foto</span>
+                                                        <input type="file" id="upload-gallery-image" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleActivityImageUpload('gallery', event)" class="hidden">
+                                                    </label>
+                                                    <button type="button" onclick="resetActivityPhotoField('gallery')" class="text-xs font-semibold text-slate-600 hover:text-red-700 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 cursor-pointer transition">
+                                                        Reset Foto
+                                                    </button>
+                                                </div>
+                                                <input type="text" id="gallery-input-image" oninput="syncActivityPhotoPreview('gallery')" placeholder="Atau tempel URL / Data gambar kegiatan..." class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2 pt-2">
+                                        <button type="submit" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow transition cursor-pointer">
+                                            <i class="fa-solid fa-plus mr-1"></i> <span id="gallery-submit-label">Simpan ke Galeri</span>
+                                        </button>
+                                        <button type="button" id="gallery-cancel-edit" onclick="resetGalleryForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-sm transition cursor-pointer">
+                                            Batal
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="font-display font-bold text-lg text-slate-900">Daftar Foto Galeri Kegiatan</h3>
+                                    <span id="admin-gallery-count" class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">0 Foto</span>
+                                </div>
+                                <div id="admin-gallery-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
                             </div>
                         </div>
                     </div>
@@ -1887,6 +1607,29 @@
                     image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80'
                 }
             ],
+            gallery: [
+                {
+                    id: 101,
+                    category: 'MTs Miftahun Najah',
+                    date: '06 Desember 2026',
+                    title: 'Pembiasaan Halaqah Tahfidz & Shalat Dhuha Berjamaah',
+                    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 102,
+                    category: 'SMA Islam As-Salsabila',
+                    date: '01 Desember 2026',
+                    title: 'Diskusi Kelompok & Praktikum Sains Siswa SMA',
+                    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 103,
+                    category: 'Yayasan',
+                    date: '22 November 2026',
+                    title: 'Kegiatan Kebersamaan & Pembinaan Karakter YPI Miftahun Najah',
+                    image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80'
+                }
+            ],
             agendaStrip: {
                 heading: 'Pengumuman Utama & Agenda Terdekat',
                 subtext: 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!',
@@ -1969,6 +1712,7 @@
                     sma: { ...defaultSiteState.schools.sma, ...(safeRaw.schools?.sma || {}) }
                 },
                 news: Array.isArray(safeRaw.news) ? safeRaw.news : defaultSiteState.news,
+                gallery: Array.isArray(safeRaw.gallery) ? safeRaw.gallery : defaultSiteState.gallery,
                 agendaStrip: {
                     ...defaultSiteState.agendaStrip,
                     ...rawAgenda,
@@ -2198,254 +1942,215 @@
 
             applySchoolLogosToDOM();
             renderAgendaStrip();
+            renderGallery(currentGalleryFilter);
             renderNews(currentNewsFilter);
         }
 
-        function renderAgendaStrip() {
-            const agenda = siteState.agendaStrip || defaultSiteState.agendaStrip;
-            const headingEl = document.getElementById('agenda-strip-heading');
-            const subtextEl = document.getElementById('main-announcement-subtext');
-            const ctaLabelEl = document.getElementById('agenda-cta-label');
-            const ctaLinkEl = document.getElementById('agenda-cta-link');
-            const gridEl = document.getElementById('agenda-cards-grid');
+        // =========================================================================
+        // GALERI KEGIATAN SEKOLAH & UPLOAD FOTO BERITA / GALERI
+        // =========================================================================
+        let currentGalleryFilter = 'Semua';
+        const DEFAULT_NEWS_PHOTO = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
+        const DEFAULT_GALLERY_PHOTO = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80';
 
-            if (headingEl) headingEl.textContent = agenda.heading || defaultSiteState.agendaStrip.heading;
-            if (subtextEl && !localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY)) {
-                subtextEl.textContent = agenda.subtext || defaultSiteState.agendaStrip.subtext;
+        function getActivityPhotoValue(kind) {
+            if (kind === 'news') {
+                const primaryUrl = document.getElementById('news-input-image-url')?.value.trim() || '';
+                const legacyUrl = document.getElementById('news-input-image')?.value.trim() || '';
+                return primaryUrl || legacyUrl || DEFAULT_NEWS_PHOTO;
             }
-            if (ctaLabelEl) ctaLabelEl.textContent = agenda.ctaLabel || defaultSiteState.agendaStrip.ctaLabel;
-            if (ctaLinkEl) ctaLinkEl.href = agenda.ctaLink || defaultSiteState.agendaStrip.ctaLink;
-
-            if (!gridEl) return;
-            const items = Array.isArray(agenda.items) && agenda.items.length ? agenda.items : defaultSiteState.agendaStrip.items;
-
-            gridEl.innerHTML = items.map((item, idx) => {
-                const isGold = item.theme === 'gold' || (item.theme === undefined && idx === 0);
-                const dateBoxClass = isGold
-                    ? 'bg-amber-400 text-emerald-950'
-                    : 'bg-emerald-700 text-white';
-                const tagColorClass = isGold
-                    ? 'text-amber-300'
-                    : 'text-emerald-300';
-
-                return `
-                    <div class="bg-emerald-900/70 border border-emerald-800 p-4 rounded-2xl flex items-center gap-4">
-                        <div class="${dateBoxClass} rounded-xl px-3 py-2 text-center shrink-0 min-w-[64px]">
-                            <span class="block text-lg font-extrabold leading-none">${item.day || ''}</span>
-                            <span class="block text-[11px] font-bold uppercase mt-1">${item.month || ''}</span>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <span class="text-[11px] font-semibold ${tagColorClass} uppercase block truncate">${item.tag || ''}</span>
-                            <h4 class="font-bold text-sm text-white mt-0.5">${item.title || ''}</h4>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            return document.getElementById('gallery-input-image')?.value.trim() || DEFAULT_GALLERY_PHOTO;
         }
 
-        function renderAdminAgendaForm() {
-            const agenda = siteState.agendaStrip || defaultSiteState.agendaStrip;
-            const headingInput = document.getElementById('agenda-heading-input');
-            const subtextInput = document.getElementById('agenda-subtext-input');
-            const ctaLabelInput = document.getElementById('agenda-cta-label-input');
-            const ctaLinkInput = document.getElementById('agenda-cta-link-input');
-            const itemsContainer = document.getElementById('admin-agenda-items-container');
+        function setActivityPhotoFields(kind, photoVal) {
+            const cleanVal = (photoVal || '').trim();
+            if (kind === 'news') {
+                const primaryInput = document.getElementById('news-input-image-url');
+                const legacyInput = document.getElementById('news-input-image');
+                if (primaryInput) primaryInput.value = cleanVal;
+                if (legacyInput) legacyInput.value = cleanVal.startsWith('data:') ? '' : cleanVal;
+            } else {
+                const galInput = document.getElementById('gallery-input-image');
+                if (galInput) galInput.value = cleanVal;
+            }
+            syncActivityPhotoPreview(kind);
+        }
 
-            if (headingInput) headingInput.value = agenda.heading || '';
-            if (subtextInput) subtextInput.value = agenda.subtext || '';
-            if (ctaLabelInput) ctaLabelInput.value = agenda.ctaLabel || '';
-            if (ctaLinkInput) ctaLinkInput.value = agenda.ctaLink || '#ppdb';
+        function syncActivityPhotoPreview(kind) {
+            if (kind === 'news') {
+                const primaryInput = document.getElementById('news-input-image-url');
+                const legacyInput = document.getElementById('news-input-image');
+                const previewEl = document.getElementById('preview-news-image');
+                if (primaryInput && legacyInput && document.activeElement === primaryInput) {
+                    legacyInput.value = primaryInput.value.startsWith('data:') ? '' : primaryInput.value;
+                } else if (primaryInput && legacyInput && document.activeElement === legacyInput) {
+                    primaryInput.value = legacyInput.value;
+                }
+                const src = getActivityPhotoValue('news');
+                setImgSrcIfChanged(previewEl, src);
+            } else {
+                const previewEl = document.getElementById('preview-gallery-image');
+                setImgSrcIfChanged(previewEl, getActivityPhotoValue('gallery'));
+            }
+        }
 
-            if (!itemsContainer) return;
-            const items = Array.isArray(agenda.items) && agenda.items.length ? agenda.items : defaultSiteState.agendaStrip.items;
+        function handleActivityImageUpload(kind, event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
 
-            itemsContainer.innerHTML = items.map((item, idx) => `
-                <div class="bg-emerald-900/60 border border-emerald-700/80 rounded-2xl p-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Kartu Agenda #${idx + 1}</span>
-                        <select id="agenda-item-theme-${idx}" class="bg-emerald-950 border border-emerald-700 text-emerald-100 text-[11px] rounded-lg px-2 py-1 outline-none">
-                            <option value="gold" ${item.theme === 'gold' ? 'selected' : ''}>Badge Emas</option>
-                            <option value="emerald" ${item.theme !== 'gold' ? 'selected' : ''}>Badge Zamrud</option>
-                        </select>
+            if (file.size > 1500000) {
+                showAdminToast('Ukuran foto terlalu besar (maksimal 1,5 MB).');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e?.target?.result;
+                if (!dataUrl) return;
+                setActivityPhotoFields(kind, dataUrl);
+                showAdminToast(kind === 'news' ? 'Foto kegiatan berita berhasil dimuat!' : 'Foto galeri kegiatan berhasil dimuat!');
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function resetActivityPhotoField(kind) {
+            setActivityPhotoFields(kind, '');
+            showAdminToast(kind === 'news' ? 'Foto berita dikembalikan ke bawaan.' : 'Foto galeri dikembalikan ke bawaan.');
+        }
+
+        function renderGallery(filter = 'Semua') {
+            currentGalleryFilter = filter;
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+
+            const items = Array.isArray(siteState.gallery) ? siteState.gallery : defaultSiteState.gallery;
+            const filtered = filter === 'Semua'
+                ? items
+                : items.filter(item => item.category === filter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-50 rounded-3xl border border-slate-200 text-slate-500">Belum ada foto kegiatan pada kategori ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(photo => `
+                <figure class="group bg-slate-50 rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] bg-emerald-950 overflow-hidden">
+                        <img src="${photo.image || DEFAULT_GALLERY_PHOTO}"
+                             onerror="this.src='https://placehold.co/800x600/064e3b/fbbf24?text=${encodeURIComponent(photo.category || 'Galeri')}'"
+                             alt="${photo.title || 'Kegiatan Sekolah'}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 text-xs font-bold px-3 py-1 rounded-full shadow ${getCategoryBadgeColor(photo.category)}">
+                            ${photo.category || 'Yayasan'}
+                        </span>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label for="agenda-item-day-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Tanggal</label>
-                            <input type="text" id="agenda-item-day-${idx}" value="${(item.day || '').replace(/"/g, '&quot;')}" required placeholder="15" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-white text-xs focus:border-amber-400 outline-none">
+                    <figcaption class="p-4 sm:p-5 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>${photo.date || ''}</span>
                         </div>
-                        <div>
-                            <label for="agenda-item-month-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Bulan</label>
-                            <input type="text" id="agenda-item-month-${idx}" value="${(item.month || '').replace(/"/g, '&quot;')}" required placeholder="Jan" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-white text-xs focus:border-amber-400 outline-none">
+                        <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-snug">
+                            ${photo.title || ''}
+                        </h3>
+                    </figcaption>
+                </figure>
+            `).join('');
+        }
+
+        function filterGallery(category) {
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-800', 'text-white', 'shadow');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+                if (btn.textContent.trim() === category) {
+                    btn.classList.add('bg-emerald-800', 'text-white', 'shadow');
+                    btn.classList.remove('bg-slate-100', 'text-slate-600');
+                }
+            });
+            renderGallery(category);
+        }
+
+        function renderAdminGalleryList() {
+            const listEl = document.getElementById('admin-gallery-list');
+            const countEl = document.getElementById('admin-gallery-count');
+            const items = Array.isArray(siteState.gallery) ? siteState.gallery : [];
+
+            if (countEl) {
+                countEl.textContent = `${items.length} Foto`;
+            }
+            if (!listEl) return;
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center rounded-2xl border border-dashed border-slate-300 text-slate-400 text-sm">Belum ada foto kegiatan di galeri.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = items.map(item => `
+                <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <img src="${item.image || DEFAULT_GALLERY_PHOTO}" onerror="this.src='https://placehold.co/120x90/064e3b/fbbf24?text=Galeri'" alt="${item.title}" class="w-16 h-12 rounded-xl object-cover bg-white border border-slate-200 shrink-0">
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="px-2 py-0.5 rounded-full font-bold ${getCategoryBadgeColor(item.category)}">${item.category}</span>
+                                <span class="text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${item.date}</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-900 truncate">${item.title}</h4>
                         </div>
                     </div>
-                    <div>
-                        <label for="agenda-item-tag-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Label / Kategori</label>
-                        <input type="text" id="agenda-item-tag-${idx}" value="${(item.tag || '').replace(/"/g, '&quot;')}" required placeholder="PPDB Gelombang 1" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-amber-200 text-xs focus:border-amber-400 outline-none">
-                    </div>
-                    <div>
-                        <label for="agenda-item-title-${idx}" class="block text-[10px] font-bold uppercase text-emerald-200 mb-1">Judul Agenda</label>
-                        <input type="text" id="agenda-item-title-${idx}" value="${(item.title || '').replace(/"/g, '&quot;')}" required placeholder="Pembukaan Pendaftaran MTs & SMA" class="w-full px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-700 text-white font-semibold text-xs focus:border-amber-400 outline-none">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="editGalleryItem(${item.id})" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer" title="Edit Foto Galeri">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" onclick="deleteGalleryItem(${item.id})" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition cursor-pointer" title="Hapus Foto Galeri">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </div>
                 </div>
             `).join('');
         }
 
-        function openAgendaEditorFromPage() {
-            if (!isAdminLoggedIn()) {
-                handleAdminAccess();
-                return;
-            }
-            openAdminDashboard();
-            switchAdminTab('berita');
-            setTimeout(() => {
-                const box = document.getElementById('admin-agenda-card-box');
-                if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 120);
+        function editGalleryItem(id) {
+            const item = (siteState.gallery || []).find(g => String(g.id) === String(id));
+            if (!item) return;
+
+            document.getElementById('edit-gallery-id').value = item.id;
+            document.getElementById('gallery-input-title').value = item.title;
+            document.getElementById('gallery-input-category').value = item.category;
+            document.getElementById('gallery-input-date').value = item.date;
+            setActivityPhotoFields('gallery', item.image || '');
+
+            document.getElementById('gallery-form-title').textContent = 'Edit Foto Galeri Kegiatan';
+            document.getElementById('gallery-submit-label').textContent = 'Simpan Perubahan Galeri';
+            document.getElementById('gallery-cancel-edit').classList.remove('hidden');
         }
 
-        const adminAgendaFormEl = document.getElementById('admin-agenda-form');
-        if (adminAgendaFormEl) {
-            adminAgendaFormEl.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const currentItems = (siteState.agendaStrip && Array.isArray(siteState.agendaStrip.items))
-                    ? siteState.agendaStrip.items
-                    : defaultSiteState.agendaStrip.items;
-
-                const updatedItems = currentItems.map((orig, idx) => ({
-                    day: document.getElementById(`agenda-item-day-${idx}`)?.value.trim() || orig.day,
-                    month: document.getElementById(`agenda-item-month-${idx}`)?.value.trim() || orig.month,
-                    tag: document.getElementById(`agenda-item-tag-${idx}`)?.value.trim() || orig.tag,
-                    title: document.getElementById(`agenda-item-title-${idx}`)?.value.trim() || orig.title,
-                    theme: document.getElementById(`agenda-item-theme-${idx}`)?.value || orig.theme || 'emerald'
-                }));
-
-                const newSubtext = document.getElementById('agenda-subtext-input')?.value.trim() || defaultSiteState.agendaStrip.subtext;
-
-                siteState.agendaStrip = {
-                    heading: document.getElementById('agenda-heading-input')?.value.trim() || defaultSiteState.agendaStrip.heading,
-                    subtext: newSubtext,
-                    ctaLabel: document.getElementById('agenda-cta-label-input')?.value.trim() || defaultSiteState.agendaStrip.ctaLabel,
-                    ctaLink: document.getElementById('agenda-cta-link-input')?.value.trim() || defaultSiteState.agendaStrip.ctaLink,
-                    items: updatedItems
-                };
-
-                try {
-                    localStorage.removeItem(ANNOUNCEMENT_STORAGE_KEY);
-                } catch (err) {}
-                setPPDBAnnouncement(newSubtext, true);
-                saveSiteState();
-                renderAdminAgendaForm();
-                showAdminToast('Pengumuman utama & 3 kartu agenda terdekat berhasil diperbarui!');
-            });
+        function deleteGalleryItem(id) {
+            siteState.gallery = (siteState.gallery || []).filter(g => String(g.id) !== String(id));
+            saveSiteState();
+            renderAdminGalleryList();
+            showAdminToast('Foto galeri berhasil dihapus.');
         }
 
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIcon = document.getElementById('menu-icon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                if (isHidden) {
-                    mobileMenu.classList.remove('hidden');
-                    if (menuIcon) menuIcon.classList.replace('fa-bars', 'fa-xmark');
-                } else {
-                    mobileMenu.classList.add('hidden');
-                    if (menuIcon) menuIcon.classList.replace('fa-xmark', 'fa-bars');
-                }
-            });
+        function resetGalleryForm() {
+            const form = document.getElementById('admin-gallery-form');
+            if (form) form.reset();
+            document.getElementById('edit-gallery-id').value = '';
+            setActivityPhotoFields('gallery', '');
+            document.getElementById('gallery-form-title').textContent = 'Tambah Foto Galeri Kegiatan';
+            document.getElementById('gallery-submit-label').textContent = 'Simpan ke Galeri';
+            document.getElementById('gallery-cancel-edit').classList.add('hidden');
         }
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (mobileMenu) mobileMenu.classList.add('hidden');
-                if (menuIcon) menuIcon.classList.replace('fa-xmark', 'fa-bars');
-            });
+        Object.assign(window, {
+            filterGallery,
+            handleActivityImageUpload,
+            syncActivityPhotoPreview,
+            resetActivityPhotoField,
+            editGalleryItem,
+            deleteGalleryItem,
+            resetGalleryForm
         });
-
-        // Unit Sekolah Tab Filter
-        function selectSchoolUnit(unit) {
-            const cardMts = document.getElementById('card-mts');
-            const cardSma = document.getElementById('card-sma');
-            const container = document.getElementById('schools-container');
-
-            document.querySelectorAll('.unit-tab').forEach(btn => {
-                btn.classList.remove('bg-emerald-800', 'text-white', 'shadow');
-                btn.classList.add('text-slate-600');
-            });
-
-            const activeBtn = document.getElementById('tab-' + unit);
-            if (activeBtn) {
-                activeBtn.classList.add('bg-emerald-800', 'text-white', 'shadow');
-                activeBtn.classList.remove('text-slate-600');
-            }
-
-            if (unit === 'all') {
-                cardMts.classList.remove('hidden');
-                cardSma.classList.remove('hidden');
-                container.classList.remove('max-w-3xl', 'mx-auto', 'lg:grid-cols-1');
-                container.classList.add('lg:grid-cols-2');
-            } else if (unit === 'mts') {
-                cardMts.classList.remove('hidden');
-                cardSma.classList.add('hidden');
-                container.classList.remove('lg:grid-cols-2');
-                container.classList.add('lg:grid-cols-1', 'max-w-3xl', 'mx-auto');
-            } else if (unit === 'sma') {
-                cardSma.classList.remove('hidden');
-                cardMts.classList.add('hidden');
-                container.classList.remove('lg:grid-cols-2');
-                container.classList.add('lg:grid-cols-1', 'max-w-3xl', 'mx-auto');
-            }
-        }
-
-        // Modal Detail Sekolah
-        function openSchoolModal(key) {
-            const data = siteState.schools[key];
-            if (!data) return;
-
-            setImgSrcIfChanged(document.getElementById('modal-school-logo'), getSchoolLogoUrl(key));
-            document.getElementById('modal-badge').textContent = data.badge;
-            document.getElementById('modal-title').textContent = data.title;
-            document.getElementById('modal-subtitle').textContent = data.subtitle;
-            document.getElementById('modal-desc').textContent = data.desc;
-
-            const currList = document.getElementById('modal-curriculum');
-            currList.innerHTML = data.curriculum.map(item => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i><span>${item}</span></li>`).join('');
-
-            const facList = document.getElementById('modal-facilities');
-            facList.innerHTML = data.facilities.map(item => `<li class="flex items-start gap-2"><i class="fa-solid fa-star text-amber-500 mt-1 text-xs"></i><span>${item}</span></li>`).join('');
-
-            const regBtn = document.getElementById('modal-register-btn');
-            if (regBtn) {
-                regBtn.onclick = () => {
-                    closeSchoolModal();
-                    selectPPDBUnit(data.ppdbValue);
-                };
-            }
-
-            const modal = document.getElementById('school-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeSchoolModal() {
-            const modal = document.getElementById('school-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        const schoolModalEl = document.getElementById('school-modal');
-        if (schoolModalEl) {
-            schoolModalEl.addEventListener('click', function(e) {
-                if (e.target === this) closeSchoolModal();
-            });
-        }
 
         // Berita & Filter
         let currentNewsFilter = 'Semua';
@@ -2798,6 +2503,7 @@
                 populateAdminForms();
                 renderAdminAgendaForm();
                 renderAdminNewsList();
+                renderAdminGalleryList();
                 renderAdminPPDBTable();
             } catch (err) {
                 console.error('Error saat menyiapkan data panel admin:', err);
@@ -2953,7 +2659,7 @@
                     const title = document.getElementById('news-input-title')?.value.trim() || '';
                     const category = document.getElementById('news-input-category')?.value || 'Yayasan';
                     const date = document.getElementById('news-input-date')?.value.trim() || '';
-                    const image = document.getElementById('news-input-image')?.value.trim() || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
+                    const image = getActivityPhotoValue('news');
                     const excerpt = document.getElementById('news-input-excerpt')?.value.trim() || '';
                     if (!title || !date || !excerpt) return;
 
@@ -3091,7 +2797,7 @@
             document.getElementById('news-input-title').value = item.title;
             document.getElementById('news-input-category').value = item.category;
             document.getElementById('news-input-date').value = item.date;
-            document.getElementById('news-input-image').value = item.image || '';
+            setActivityPhotoFields('news', item.image || '');
             document.getElementById('news-input-excerpt').value = item.excerpt;
 
             document.getElementById('news-form-title').textContent = 'Edit Berita / Pengumuman';
@@ -3110,9 +2816,47 @@
             const form = document.getElementById('admin-news-form');
             if (form) form.reset();
             document.getElementById('edit-news-id').value = '';
+            setActivityPhotoFields('news', '');
             document.getElementById('news-form-title').textContent = 'Tambah Berita / Pengumuman';
             document.getElementById('news-submit-label').textContent = 'Publikasikan Berita';
             document.getElementById('news-cancel-edit').classList.add('hidden');
+        }
+
+        const adminGalleryFormEl = document.getElementById('admin-gallery-form');
+        if (adminGalleryFormEl && !adminGalleryFormEl.dataset.bound) {
+            adminGalleryFormEl.dataset.bound = 'true';
+            adminGalleryFormEl.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const editId = document.getElementById('edit-gallery-id')?.value || '';
+                const title = document.getElementById('gallery-input-title')?.value.trim() || '';
+                const category = document.getElementById('gallery-input-category')?.value || 'Yayasan';
+                const date = document.getElementById('gallery-input-date')?.value.trim() || '';
+                const image = getActivityPhotoValue('gallery');
+                if (!title || !date) return;
+
+                if (!Array.isArray(siteState.gallery)) siteState.gallery = [];
+
+                if (editId) {
+                    const idx = siteState.gallery.findIndex(item => String(item.id) === String(editId));
+                    if (idx !== -1) {
+                        siteState.gallery[idx] = { ...siteState.gallery[idx], title, category, date, image };
+                        showAdminToast('Foto galeri berhasil diperbarui!');
+                    }
+                } else {
+                    siteState.gallery.unshift({
+                        id: Date.now(),
+                        title,
+                        category,
+                        date,
+                        image
+                    });
+                    showAdminToast('Foto kegiatan baru berhasil ditambahkan ke galeri!');
+                }
+
+                saveSiteState();
+                renderAdminGalleryList();
+                resetGalleryForm();
+            });
         }
 
         function renderAdminPPDBTable() {
@@ -3289,6 +3033,7 @@
             applySiteStateToDOM();
             populateAdminForms();
             renderAdminNewsList();
+            renderAdminGalleryList();
             renderAdminPPDBTable();
             showAdminToast('Seluruh data dikembalikan ke pengaturan awal.');
         }
