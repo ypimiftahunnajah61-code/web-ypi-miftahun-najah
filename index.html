@@ -1256,12 +1256,12 @@
                             <i class="fa-solid fa-eye mr-1"></i> Lihat Web
                         </button>
                         <button onclick="logoutAdmin()" class="bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer" title="Keluar dari Mode Admin">
-                            <i class="fa-solid fa-power-off"></i>
-                        </button>
-                    </div>
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
                 </div>
+            </div>
 
-                <div id="admin-toast" class="hidden bg-emerald-600 text-white px-6 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between">
+            <div id="admin-toast" class="hidden bg-emerald-600 text-white px-6 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between">
                     <span id="admin-toast-msg"><i class="fa-solid fa-circle-check mr-2"></i> Perubahan berhasil disimpan!</span>
                     <button onclick="document.getElementById('admin-toast').classList.add('hidden')" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                 </div>
@@ -2532,10 +2532,21 @@
 
         function isAdminLoggedIn() {
             try {
-                return sessionStorage.getItem(SESSION_KEY) === 'true';
+                return window.__ypiAdminLoggedIn === true || sessionStorage.getItem(SESSION_KEY) === 'true';
             } catch (e) {
-                return false;
+                return window.__ypiAdminLoggedIn === true;
             }
+        }
+
+        function setAdminLoggedInFlag(val) {
+            window.__ypiAdminLoggedIn = Boolean(val);
+            try {
+                if (val) {
+                    sessionStorage.setItem(SESSION_KEY, 'true');
+                } else {
+                    sessionStorage.removeItem(SESSION_KEY);
+                }
+            } catch (e) {}
         }
 
         function updateAdminAuthUI() {
@@ -2556,15 +2567,20 @@
         function handleAdminAccess() {
             if (isAdminLoggedIn()) {
                 openAdminDashboard();
-            } else {
-                const modal = document.getElementById('admin-login-modal');
-                const errEl = document.getElementById('admin-login-error');
-                const passInput = document.getElementById('admin-password-input');
-                if (errEl) errEl.classList.add('hidden');
-                if (passInput) passInput.value = '';
+                return;
+            }
+            const modal = document.getElementById('admin-login-modal');
+            const errEl = document.getElementById('admin-login-error');
+            const passInput = document.getElementById('admin-password-input');
+            if (errEl) errEl.classList.add('hidden');
+            if (passInput) passInput.value = '';
+            if (modal) {
                 modal.classList.remove('hidden');
+                modal.style.display = 'flex';
                 modal.classList.add('flex');
-                if (passInput) passInput.focus();
+            }
+            if (passInput) {
+                setTimeout(() => passInput.focus(), 50);
             }
         }
 
@@ -2573,6 +2589,7 @@
             if (modal) {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
+                modal.style.display = 'none';
             }
         }
 
@@ -2593,15 +2610,13 @@
         if (adminLoginFormEl) {
             adminLoginFormEl.addEventListener('submit', function(e) {
                 e.preventDefault();
-                const inputPass = document.getElementById('admin-password-input').value;
+                const passInput = document.getElementById('admin-password-input');
+                const inputPass = passInput ? passInput.value : '';
+                const expectedPass = (siteState && siteState.adminPassword) ? siteState.adminPassword : 'admin123';
                 const errEl = document.getElementById('admin-login-error');
 
-                if (inputPass === siteState.adminPassword) {
-                    try {
-                        sessionStorage.setItem(SESSION_KEY, 'true');
-                    } catch (err) {
-                        console.warn('Session storage tidak tersedia:', err);
-                    }
+                if (inputPass === expectedPass) {
+                    setAdminLoggedInFlag(true);
                     if (errEl) errEl.classList.add('hidden');
                     closeAdminLoginModal();
                     updateAdminAuthUI();
@@ -2613,28 +2628,34 @@
         }
 
         function logoutAdmin() {
-            try {
-                sessionStorage.removeItem(SESSION_KEY);
-            } catch (err) {
-                console.warn('Session storage tidak tersedia:', err);
-            }
+            setAdminLoggedInFlag(false);
             closeAdminDashboard();
             updateAdminAuthUI();
         }
 
         function openAdminDashboard() {
-            populateAdminForms();
-            renderAdminAgendaForm();
-            renderAdminNewsList();
-            renderAdminPPDBTable();
+            try {
+                populateAdminForms();
+                renderAdminAgendaForm();
+                renderAdminNewsList();
+                renderAdminPPDBTable();
+            } catch (err) {
+                console.error('Error saat menyiapkan data panel admin:', err);
+            }
             updateAdminAuthUI();
             const dash = document.getElementById('admin-dashboard-modal');
-            dash.classList.remove('hidden');
+            if (dash) {
+                dash.classList.remove('hidden');
+                dash.style.display = 'block';
+            }
         }
 
         function closeAdminDashboard() {
             const dash = document.getElementById('admin-dashboard-modal');
-            dash.classList.add('hidden');
+            if (dash) {
+                dash.classList.add('hidden');
+                dash.style.display = 'none';
+            }
         }
 
         function switchAdminTab(tabName) {
@@ -2654,6 +2675,17 @@
                 activeBtn.classList.remove('border-transparent', 'text-slate-500', 'font-semibold');
             }
         }
+
+        Object.assign(window, {
+            handleAdminAccess,
+            closeAdminLoginModal,
+            togglePasswordVisibility,
+            logoutAdmin,
+            openAdminDashboard,
+            closeAdminDashboard,
+            switchAdminTab,
+            openAgendaEditorFromPage
+        });
 
         function populateAdminForms() {
             const id = siteState.identitas || defaultSiteState.identitas;
