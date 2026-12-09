@@ -1306,7 +1306,76 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nomor WhatsApp Panitia PPDB</label>
-                                        <input type="text" id="cfg-wa" required placeholder="Contoh: 0812-3456-7890" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                        <input type="text" id="cfg-wa" required placeholder="Contoh: 0822-1084-8877" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="cfg-email" class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Resmi (Footer)</label>
+                                        <input type="email" id="cfg-email" required placeholder="info@ypimiftahunnajah.sch.id" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="cfg-hero-image" class="block text-xs font-bold uppercase text-slate-600 mb-1">URL Foto Utama Beranda (Hero)</label>
+                                        <input type="url" id="cfg-hero-image" placeholder="https://contoh.com/foto-utama.jpg" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="cfg-alamat" class="block text-xs font-bold uppercase text-slate-600 mb-1">Alamat Lengkap Yayasan (Footer)</label>
+                                    <textarea id="cfg-alamat" rows="2" required placeholder="Komplek Pendidikan YPI Miftahun Najah..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none"></textarea>
+                                </div>
+
+                                <div>
+                                    <label for="cfg-hero-desc" class="block text-xs font-bold uppercase text-slate-600 mb-1">Deskripsi Singkat Beranda (Hero)</label>
+                                    <textarea id="cfg-hero-desc" rows="2" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none"></textarea>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                                    <p class="text-xs font-bold uppercase text-emerald-900">
+                                        <i class="fa-solid fa-chart-simple mr-1 text-emerald-700"></i> Statistik Singkat Halaman Depan
+                                    </p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <span class="text-[11px] font-bold text-slate-400 block">Statistik #1</span>
+                                            <input type="text" id="cfg-stat-val-1" required placeholder="850+" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold">
+                                            <input type="text" id="cfg-stat-lbl-1" required placeholder="Peserta Didik Aktif" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                        </div>
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <span class="text-[11px] font-bold text-slate-400 block">Statistik #2</span>
+                                            <input type="text" id="cfg-stat-val-2" required placeholder="65+" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold">
+                                            <input type="text" id="cfg-stat-lbl-2" required placeholder="Guru & Asatidz Kompeten" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                        </div>
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <span class="text-[11px] font-bold text-slate-400 block">Statistik #3</span>
+                                            <input type="text" id="cfg-stat-val-3" required placeholder="18+" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold">
+                                            <input type="text" id="cfg-stat-lbl-3" required placeholder="Ekstrakurikuler & Minat" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                        </div>
+                                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                                            <span class="text-[11px] font-bold text-slate-400 block">Statistik #4</span>
+                                            <input type="text" id="cfg-stat-val-4" required placeholder="120+" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold">
+                                            <input type="text" id="cfg-stat-lbl-4" required placeholder="Prestasi Akademik & Seni" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                                    <p class="text-xs font-bold uppercase text-emerald-900">
+                                        <i class="fa-solid fa-user-tie mr-1 text-amber-600"></i> Sambutan Ketua Yayasan
+                                    </p>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="cfg-sambutan-nama" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nama / Sebutan Pimpinan</label>
+                                            <input type="text" id="cfg-sambutan-nama" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                                        </div>
+                                        <div>
+                                            <label for="cfg-sambutan-jabatan" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Jabatan</label>
+                                            <input type="text" id="cfg-sambutan-jabatan" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="cfg-sambutan-teks" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Isi Sambutan</label>
+                                        <textarea id="cfg-sambutan-teks" rows="2" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
                                     </div>
                                 </div>
 
@@ -1883,6 +1952,7 @@
         function applySiteStateToDOM() {
             const id = siteState.identitas;
             const waIntl = formatWAInternational(id.wa);
+            const fallbackHero = defaultSiteState.identitas.heroImage;
 
             const ppdbBadgeEl = document.getElementById('ppdb-section-badge-text');
             if (ppdbBadgeEl) ppdbBadgeEl.textContent = id.ppdbBadge || 'Penerimaan Siswa Baru 2026/2027';
@@ -1897,7 +1967,12 @@
             if (heroDescEl) heroDescEl.textContent = id.heroDesc;
 
             const heroImgEl = document.getElementById('hero-main-image');
-            if (heroImgEl && id.heroImage) heroImgEl.src = id.heroImage;
+            if (heroImgEl) {
+                const targetHeroSrc = (id.heroImage && id.heroImage.trim()) ? id.heroImage.trim() : fallbackHero;
+                if (heroImgEl.getAttribute('src') !== targetHeroSrc) {
+                    heroImgEl.src = targetHeroSrc;
+                }
+            }
 
             const sambNama = document.getElementById('sambutan-nama');
             if (sambNama) sambNama.textContent = id.sambutanNama;
@@ -1941,14 +2016,24 @@
 
             const mts = siteState.schools.mts;
             const mtsImgEl = document.getElementById('mts-card-image');
-            if (mtsImgEl && mts.image) mtsImgEl.src = mts.image;
+            if (mtsImgEl) {
+                const targetMtsSrc = (mts.image && mts.image.trim()) ? mts.image.trim() : defaultSiteState.schools.mts.image;
+                if (mtsImgEl.getAttribute('src') !== targetMtsSrc) {
+                    mtsImgEl.src = targetMtsSrc;
+                }
+            }
             document.getElementById('mts-card-desc').textContent = mts.desc;
             document.getElementById('mts-card-kepsek').textContent = mts.kepsek;
             document.getElementById('mts-card-kuota').textContent = mts.kuota;
 
             const sma = siteState.schools.sma;
             const smaImgEl = document.getElementById('sma-card-image');
-            if (smaImgEl && sma.image) smaImgEl.src = sma.image;
+            if (smaImgEl) {
+                const targetSmaSrc = (sma.image && sma.image.trim()) ? sma.image.trim() : defaultSiteState.schools.sma.image;
+                if (smaImgEl.getAttribute('src') !== targetSmaSrc) {
+                    smaImgEl.src = targetSmaSrc;
+                }
+            }
             document.getElementById('sma-card-desc').textContent = sma.desc;
             document.getElementById('sma-card-kepsek').textContent = sma.kepsek;
             document.getElementById('sma-card-kuota').textContent = sma.kuota;
@@ -2580,13 +2665,20 @@
             const footerPpdbLinkInput = document.getElementById('cfg-footer-ppdb-link');
             if (footerPpdbLinkInput) footerPpdbLinkInput.value = id.footerPpdbLink || '#ppdb';
             document.getElementById('cfg-wa').value = id.wa;
-            document.getElementById('cfg-email').value = id.email;
-            document.getElementById('cfg-alamat').value = id.alamat;
-            document.getElementById('cfg-hero-desc').value = id.heroDesc;
-            document.getElementById('cfg-hero-image').value = id.heroImage || '';
-            document.getElementById('cfg-sambutan-nama').value = id.sambutanNama;
-            document.getElementById('cfg-sambutan-jabatan').value = id.sambutanJabatan;
-            document.getElementById('cfg-sambutan-teks').value = id.sambutanTeks;
+            const emailInput = document.getElementById('cfg-email');
+            if (emailInput) emailInput.value = id.email || '';
+            const alamatInput = document.getElementById('cfg-alamat');
+            if (alamatInput) alamatInput.value = id.alamat || '';
+            const heroDescInput = document.getElementById('cfg-hero-desc');
+            if (heroDescInput) heroDescInput.value = id.heroDesc || '';
+            const heroImgInput = document.getElementById('cfg-hero-image');
+            if (heroImgInput) heroImgInput.value = id.heroImage || '';
+            const sambNamaInput = document.getElementById('cfg-sambutan-nama');
+            if (sambNamaInput) sambNamaInput.value = id.sambutanNama || '';
+            const sambJabInput = document.getElementById('cfg-sambutan-jabatan');
+            if (sambJabInput) sambJabInput.value = id.sambutanJabatan || '';
+            const sambTeksInput = document.getElementById('cfg-sambutan-teks');
+            if (sambTeksInput) sambTeksInput.value = id.sambutanTeks || '';
 
             const statsArr = Array.isArray(siteState.stats) ? siteState.stats : defaultSiteState.stats;
             statsArr.slice(0, 4).forEach((st, idx) => {
@@ -2620,25 +2712,35 @@
         if (adminIdentitasFormEl) {
             adminIdentitasFormEl.addEventListener('submit', function(e) {
                 e.preventDefault();
+                const currentId = siteState.identitas || defaultSiteState.identitas;
                 const fallbackHero = defaultSiteState.identitas.heroImage;
+                const heroImgVal = document.getElementById('cfg-hero-image')?.value.trim();
+
                 siteState.identitas = {
+                    ...currentId,
                     yayasan: document.getElementById('cfg-yayasan').value.trim(),
                     ppdbBadge: (document.getElementById('cfg-ppdb-badge')?.value || '').trim() || 'Penerimaan Siswa Baru 2026/2027',
                     footerPpdbLabel: (document.getElementById('cfg-footer-ppdb-label')?.value || '').trim() || 'Info PPDB 2026/2027',
                     footerPpdbLink: (document.getElementById('cfg-footer-ppdb-link')?.value || '').trim() || '#ppdb',
                     wa: document.getElementById('cfg-wa').value.trim(),
-                    email: document.getElementById('cfg-email').value.trim(),
-                    alamat: document.getElementById('cfg-alamat').value.trim(),
-                    heroDesc: document.getElementById('cfg-hero-desc').value.trim(),
-                    heroImage: document.getElementById('cfg-hero-image').value.trim() || fallbackHero,
-                    sambutanNama: document.getElementById('cfg-sambutan-nama').value.trim(),
-                    sambutanJabatan: document.getElementById('cfg-sambutan-jabatan').value.trim(),
-                    sambutanTeks: document.getElementById('cfg-sambutan-teks').value.trim()
+                    email: (document.getElementById('cfg-email')?.value || '').trim() || currentId.email,
+                    alamat: (document.getElementById('cfg-alamat')?.value || '').trim() || currentId.alamat,
+                    heroDesc: (document.getElementById('cfg-hero-desc')?.value || '').trim() || currentId.heroDesc,
+                    heroImage: heroImgVal || currentId.heroImage || fallbackHero,
+                    sambutanNama: (document.getElementById('cfg-sambutan-nama')?.value || '').trim() || currentId.sambutanNama,
+                    sambutanJabatan: (document.getElementById('cfg-sambutan-jabatan')?.value || '').trim() || currentId.sambutanJabatan,
+                    sambutanTeks: (document.getElementById('cfg-sambutan-teks')?.value || '').trim() || currentId.sambutanTeks
                 };
-                siteState.stats = [1, 2, 3, 4].map((num, i) => ({
-                    value: document.getElementById(`cfg-stat-val-${num}`).value.trim() || defaultSiteState.stats[i].value,
-                    label: document.getElementById(`cfg-stat-lbl-${num}`).value.trim() || defaultSiteState.stats[i].label
-                }));
+
+                siteState.stats = [1, 2, 3, 4].map((num, i) => {
+                    const valEl = document.getElementById(`cfg-stat-val-${num}`);
+                    const lblEl = document.getElementById(`cfg-stat-lbl-${num}`);
+                    return {
+                        value: (valEl ? valEl.value.trim() : '') || siteState.stats[i]?.value || defaultSiteState.stats[i].value,
+                        label: (lblEl ? lblEl.value.trim() : '') || siteState.stats[i]?.label || defaultSiteState.stats[i].label
+                    };
+                });
+
                 const annInput = document.getElementById('admin-ppdb-announcement-input').value.trim();
                 setPPDBAnnouncement(annInput, true);
                 saveSiteState();
