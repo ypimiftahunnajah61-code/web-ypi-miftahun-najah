@@ -2656,200 +2656,200 @@
         }
 
         function populateAdminForms() {
-            const id = siteState.identitas;
-            document.getElementById('cfg-yayasan').value = id.yayasan;
-            const badgeInput = document.getElementById('cfg-ppdb-badge');
-            if (badgeInput) badgeInput.value = id.ppdbBadge || 'Penerimaan Siswa Baru 2026/2027';
-            const footerPpdbLabelInput = document.getElementById('cfg-footer-ppdb-label');
-            if (footerPpdbLabelInput) footerPpdbLabelInput.value = id.footerPpdbLabel || 'Info PPDB 2026/2027';
-            const footerPpdbLinkInput = document.getElementById('cfg-footer-ppdb-link');
-            if (footerPpdbLinkInput) footerPpdbLinkInput.value = id.footerPpdbLink || '#ppdb';
-            document.getElementById('cfg-wa').value = id.wa;
-            const emailInput = document.getElementById('cfg-email');
-            if (emailInput) emailInput.value = id.email || '';
-            const alamatInput = document.getElementById('cfg-alamat');
-            if (alamatInput) alamatInput.value = id.alamat || '';
-            const heroDescInput = document.getElementById('cfg-hero-desc');
-            if (heroDescInput) heroDescInput.value = id.heroDesc || '';
-            const heroImgInput = document.getElementById('cfg-hero-image');
-            if (heroImgInput) heroImgInput.value = id.heroImage || '';
-            const sambNamaInput = document.getElementById('cfg-sambutan-nama');
-            if (sambNamaInput) sambNamaInput.value = id.sambutanNama || '';
-            const sambJabInput = document.getElementById('cfg-sambutan-jabatan');
-            if (sambJabInput) sambJabInput.value = id.sambutanJabatan || '';
-            const sambTeksInput = document.getElementById('cfg-sambutan-teks');
-            if (sambTeksInput) sambTeksInput.value = id.sambutanTeks || '';
+            const id = siteState.identitas || defaultSiteState.identitas;
+            const setVal = (elemId, val) => {
+                const el = document.getElementById(elemId);
+                if (el) el.value = val ?? '';
+            };
+
+            setVal('cfg-yayasan', id.yayasan);
+            setVal('cfg-ppdb-badge', id.ppdbBadge || 'Penerimaan Siswa Baru 2026/2027');
+            setVal('cfg-footer-ppdb-label', id.footerPpdbLabel || 'Info PPDB 2026/2027');
+            setVal('cfg-footer-ppdb-link', id.footerPpdbLink || '#ppdb');
+            setVal('cfg-wa', id.wa);
+            setVal('cfg-email', id.email || '');
+            setVal('cfg-alamat', id.alamat || '');
+            setVal('cfg-hero-desc', id.heroDesc || '');
+            setVal('cfg-hero-image', id.heroImage || '');
+            setVal('cfg-sambutan-nama', id.sambutanNama || '');
+            setVal('cfg-sambutan-jabatan', id.sambutanJabatan || '');
+            setVal('cfg-sambutan-teks', id.sambutanTeks || '');
 
             const statsArr = Array.isArray(siteState.stats) ? siteState.stats : defaultSiteState.stats;
             statsArr.slice(0, 4).forEach((st, idx) => {
-                const valInput = document.getElementById(`cfg-stat-val-${idx + 1}`);
-                const lblInput = document.getElementById(`cfg-stat-lbl-${idx + 1}`);
-                if (valInput) valInput.value = st.value || '';
-                if (lblInput) lblInput.value = st.label || '';
+                setVal(`cfg-stat-val-${idx + 1}`, st?.value || '');
+                setVal(`cfg-stat-lbl-${idx + 1}`, st?.label || '');
             });
 
             const annTextEl = document.getElementById('ppdb-announcement-text');
-            document.getElementById('admin-ppdb-announcement-input').value = annTextEl ? annTextEl.textContent.trim() : 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!';
+            setVal('admin-ppdb-announcement-input', annTextEl ? annTextEl.textContent.trim() : 'PPDB Tahun Ajaran 2026/2027 Telah Dibuka!');
 
-            const mts = siteState.schools.mts;
-            document.getElementById('edit-mts-image').value = mts.image || '';
-            document.getElementById('edit-mts-kepsek').value = mts.kepsek;
-            document.getElementById('edit-mts-kuota').value = mts.kuota;
-            document.getElementById('edit-mts-desc').value = mts.desc;
-            document.getElementById('edit-mts-curr').value = (mts.curriculum || []).join('\n');
-            document.getElementById('edit-mts-fac').value = (mts.facilities || []).join('\n');
+            const mts = siteState.schools?.mts || defaultSiteState.schools.mts;
+            setVal('edit-mts-image', mts.image || '');
+            setVal('edit-mts-kepsek', mts.kepsek || '');
+            setVal('edit-mts-kuota', mts.kuota || '');
+            setVal('edit-mts-desc', mts.desc || '');
+            setVal('edit-mts-curr', Array.isArray(mts.curriculum) ? mts.curriculum.join('\n') : '');
+            setVal('edit-mts-fac', Array.isArray(mts.facilities) ? mts.facilities.join('\n') : '');
 
-            const sma = siteState.schools.sma;
-            document.getElementById('edit-sma-image').value = sma.image || '';
-            document.getElementById('edit-sma-kepsek').value = sma.kepsek;
-            document.getElementById('edit-sma-kuota').value = sma.kuota;
-            document.getElementById('edit-sma-desc').value = sma.desc;
-            document.getElementById('edit-sma-curr').value = (sma.curriculum || []).join('\n');
-            document.getElementById('edit-sma-fac').value = (sma.facilities || []).join('\n');
+            const sma = siteState.schools?.sma || defaultSiteState.schools.sma;
+            setVal('edit-sma-image', sma.image || '');
+            setVal('edit-sma-kepsek', sma.kepsek || '');
+            setVal('edit-sma-kuota', sma.kuota || '');
+            setVal('edit-sma-desc', sma.desc || '');
+            setVal('edit-sma-curr', Array.isArray(sma.curriculum) ? sma.curriculum.join('\n') : '');
+            setVal('edit-sma-fac', Array.isArray(sma.facilities) ? sma.facilities.join('\n') : '');
         }
 
-        const adminIdentitasFormEl = document.getElementById('admin-identitas-form');
-        if (adminIdentitasFormEl) {
-            adminIdentitasFormEl.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const currentId = siteState.identitas || defaultSiteState.identitas;
-                const fallbackHero = defaultSiteState.identitas.heroImage;
-                const heroImgVal = document.getElementById('cfg-hero-image')?.value.trim();
+        function initAdminFormHandlers() {
+            const adminIdentitasForm = document.getElementById('admin-identitas-form');
+            if (adminIdentitasForm && !adminIdentitasForm.dataset.bound) {
+                adminIdentitasForm.dataset.bound = 'true';
+                adminIdentitasForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const currentId = siteState.identitas || defaultSiteState.identitas;
+                    const fallbackHero = defaultSiteState.identitas.heroImage;
+                    const heroImgVal = document.getElementById('cfg-hero-image')?.value.trim();
+                    const yayasanVal = document.getElementById('cfg-yayasan')?.value.trim() || currentId.yayasan;
+                    const waVal = document.getElementById('cfg-wa')?.value.trim() || currentId.wa;
 
-                siteState.identitas = {
-                    ...currentId,
-                    yayasan: document.getElementById('cfg-yayasan').value.trim(),
-                    ppdbBadge: (document.getElementById('cfg-ppdb-badge')?.value || '').trim() || 'Penerimaan Siswa Baru 2026/2027',
-                    footerPpdbLabel: (document.getElementById('cfg-footer-ppdb-label')?.value || '').trim() || 'Info PPDB 2026/2027',
-                    footerPpdbLink: (document.getElementById('cfg-footer-ppdb-link')?.value || '').trim() || '#ppdb',
-                    wa: document.getElementById('cfg-wa').value.trim(),
-                    email: (document.getElementById('cfg-email')?.value || '').trim() || currentId.email,
-                    alamat: (document.getElementById('cfg-alamat')?.value || '').trim() || currentId.alamat,
-                    heroDesc: (document.getElementById('cfg-hero-desc')?.value || '').trim() || currentId.heroDesc,
-                    heroImage: heroImgVal || currentId.heroImage || fallbackHero,
-                    sambutanNama: (document.getElementById('cfg-sambutan-nama')?.value || '').trim() || currentId.sambutanNama,
-                    sambutanJabatan: (document.getElementById('cfg-sambutan-jabatan')?.value || '').trim() || currentId.sambutanJabatan,
-                    sambutanTeks: (document.getElementById('cfg-sambutan-teks')?.value || '').trim() || currentId.sambutanTeks
-                };
-
-                siteState.stats = [1, 2, 3, 4].map((num, i) => {
-                    const valEl = document.getElementById(`cfg-stat-val-${num}`);
-                    const lblEl = document.getElementById(`cfg-stat-lbl-${num}`);
-                    return {
-                        value: (valEl ? valEl.value.trim() : '') || siteState.stats[i]?.value || defaultSiteState.stats[i].value,
-                        label: (lblEl ? lblEl.value.trim() : '') || siteState.stats[i]?.label || defaultSiteState.stats[i].label
+                    siteState.identitas = {
+                        ...currentId,
+                        yayasan: yayasanVal,
+                        ppdbBadge: (document.getElementById('cfg-ppdb-badge')?.value || '').trim() || 'Penerimaan Siswa Baru 2026/2027',
+                        footerPpdbLabel: (document.getElementById('cfg-footer-ppdb-label')?.value || '').trim() || 'Info PPDB 2026/2027',
+                        footerPpdbLink: (document.getElementById('cfg-footer-ppdb-link')?.value || '').trim() || '#ppdb',
+                        wa: waVal,
+                        email: (document.getElementById('cfg-email')?.value || '').trim() || currentId.email,
+                        alamat: (document.getElementById('cfg-alamat')?.value || '').trim() || currentId.alamat,
+                        heroDesc: (document.getElementById('cfg-hero-desc')?.value || '').trim() || currentId.heroDesc,
+                        heroImage: heroImgVal || currentId.heroImage || fallbackHero,
+                        sambutanNama: (document.getElementById('cfg-sambutan-nama')?.value || '').trim() || currentId.sambutanNama,
+                        sambutanJabatan: (document.getElementById('cfg-sambutan-jabatan')?.value || '').trim() || currentId.sambutanJabatan,
+                        sambutanTeks: (document.getElementById('cfg-sambutan-teks')?.value || '').trim() || currentId.sambutanTeks
                     };
-                });
 
-                const annInput = document.getElementById('admin-ppdb-announcement-input').value.trim();
-                setPPDBAnnouncement(annInput, true);
-                saveSiteState();
-                showAdminToast('Identitas yayasan, foto, statistik, kontak, dan pengumuman PPDB berhasil disimpan!');
-            });
-        }
+                    siteState.stats = [1, 2, 3, 4].map((num, i) => {
+                        const valEl = document.getElementById(`cfg-stat-val-${num}`);
+                        const lblEl = document.getElementById(`cfg-stat-lbl-${num}`);
+                        return {
+                            value: (valEl ? valEl.value.trim() : '') || siteState.stats[i]?.value || defaultSiteState.stats[i].value,
+                            label: (lblEl ? lblEl.value.trim() : '') || siteState.stats[i]?.label || defaultSiteState.stats[i].label
+                        };
+                    });
 
-        const adminNewsFormEl = document.getElementById('admin-news-form');
-        if (adminNewsFormEl) {
-            adminNewsFormEl.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const editId = document.getElementById('edit-news-id').value;
-                const title = document.getElementById('news-input-title').value.trim();
-                const category = document.getElementById('news-input-category').value;
-                const date = document.getElementById('news-input-date').value.trim();
-                const image = document.getElementById('news-input-image').value.trim() || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
-                const excerpt = document.getElementById('news-input-excerpt').value.trim();
-
-                if (editId) {
-                    const idx = siteState.news.findIndex(item => String(item.id) === String(editId));
-                    if (idx !== -1) {
-                        siteState.news[idx] = { ...siteState.news[idx], title, category, date, image, excerpt };
-                        showAdminToast('Berita berhasil diperbarui!');
+                    const annInputEl = document.getElementById('admin-ppdb-announcement-input');
+                    const annInput = annInputEl ? annInputEl.value.trim() : '';
+                    if (annInput) {
+                        setPPDBAnnouncement(annInput, true);
                     }
-                } else {
-                    const newItem = {
-                        id: Date.now(),
-                        title,
-                        category,
-                        date,
-                        image,
-                        excerpt
-                    };
-                    siteState.news.unshift(newItem);
-                    showAdminToast('Berita baru berhasil dipublikasikan!');
-                }
-
-                saveSiteState();
-                renderAdminNewsList();
-                resetNewsForm();
-            });
-        }
-
-        function editNewsItem(id) {
-            const item = siteState.news.find(n => String(n.id) === String(id));
-            if (!item) return;
-
-            document.getElementById('edit-news-id').value = item.id;
-            document.getElementById('news-input-title').value = item.title;
-            document.getElementById('news-input-category').value = item.category;
-            document.getElementById('news-input-date').value = item.date;
-            document.getElementById('news-input-image').value = item.image || '';
-            document.getElementById('news-input-excerpt').value = item.excerpt;
-
-            document.getElementById('news-form-title').textContent = 'Edit Berita / Pengumuman';
-            document.getElementById('news-submit-label').textContent = 'Simpan Perubahan';
-            document.getElementById('news-cancel-edit').classList.remove('hidden');
-        }
-
-        function deleteNewsItem(id) {
-            siteState.news = siteState.news.filter(n => String(n.id) !== String(id));
-            saveSiteState();
-            renderAdminNewsList();
-            showAdminToast('Berita telah dihapus.');
-        }
-
-        function resetNewsForm() {
-            document.getElementById('admin-news-form').reset();
-            document.getElementById('edit-news-id').value = '';
-            document.getElementById('news-form-title').textContent = 'Tambah Berita / Pengumuman';
-            document.getElementById('news-submit-label').textContent = 'Publikasikan Berita';
-            document.getElementById('news-cancel-edit').classList.add('hidden');
-        }
-
-        function renderAdminNewsList() {
-            const listEl = document.getElementById('admin-news-list');
-            const countEl = document.getElementById('admin-news-count');
-            if (!listEl) return;
-
-            if (countEl) countEl.textContent = `${siteState.news.length} Berita`;
-
-            if (siteState.news.length === 0) {
-                listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Belum ada berita tersimpan.</p>`;
-                return;
+                    saveSiteState();
+                    populateAdminForms();
+                    showAdminToast('Identitas yayasan, foto, statistik, kontak, dan pengumuman PPDB berhasil disimpan!');
+                });
             }
 
-            listEl.innerHTML = siteState.news.map(item => `
-                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1">
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <span class="font-bold px-2.5 py-0.5 rounded-full ${getCategoryBadgeColor(item.category)}">${item.category}</span>
-                            <span class="text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${item.date}</span>
-                        </div>
-                        <h4 class="font-bold text-sm text-slate-900">${item.title}</h4>
-                        <p class="text-xs text-slate-500 line-clamp-1">${item.excerpt}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="editNewsItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
-                            <i class="fa-solid fa-pen"></i> Edit
-                        </button>
-                        <button onclick="deleteNewsItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold transition cursor-pointer">
-                            <i class="fa-solid fa-trash"></i> Hapus
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+            const adminNewsForm = document.getElementById('admin-news-form');
+            if (adminNewsForm && !adminNewsForm.dataset.bound) {
+                adminNewsForm.dataset.bound = 'true';
+                adminNewsForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const editId = document.getElementById('edit-news-id')?.value || '';
+                    const title = document.getElementById('news-input-title')?.value.trim() || '';
+                    const category = document.getElementById('news-input-category')?.value || 'Yayasan';
+                    const date = document.getElementById('news-input-date')?.value.trim() || '';
+                    const image = document.getElementById('news-input-image')?.value.trim() || 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80';
+                    const excerpt = document.getElementById('news-input-excerpt')?.value.trim() || '';
+                    if (!title || !date || !excerpt) return;
+
+                    if (!Array.isArray(siteState.news)) siteState.news = [];
+
+                    if (editId) {
+                        const idx = siteState.news.findIndex(item => String(item.id) === String(editId));
+                        if (idx !== -1) {
+                            siteState.news[idx] = { ...siteState.news[idx], title, category, date, image, excerpt };
+                            showAdminToast('Berita berhasil diperbarui!');
+                        }
+                    } else {
+                        const newItem = {
+                            id: Date.now(),
+                            title,
+                            category,
+                            date,
+                            image,
+                            excerpt
+                        };
+                        siteState.news.unshift(newItem);
+                        showAdminToast('Berita baru berhasil dipublikasikan!');
+                    }
+
+                    saveSiteState();
+                    renderAdminNewsList();
+                    resetNewsForm();
+                });
+            }
+
+            const adminMtsForm = document.getElementById('admin-mts-form');
+            if (adminMtsForm && !adminMtsForm.dataset.bound) {
+                adminMtsForm.dataset.bound = 'true';
+                adminMtsForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (!siteState.schools) siteState.schools = { mts: { ...defaultSiteState.schools.mts }, sma: { ...defaultSiteState.schools.sma } };
+                    const curMts = siteState.schools.mts || defaultSiteState.schools.mts;
+                    siteState.schools.mts = {
+                        ...curMts,
+                        image: document.getElementById('edit-mts-image')?.value.trim() || defaultSiteState.schools.mts.image,
+                        kepsek: document.getElementById('edit-mts-kepsek')?.value.trim() || curMts.kepsek,
+                        kuota: document.getElementById('edit-mts-kuota')?.value.trim() || curMts.kuota,
+                        desc: document.getElementById('edit-mts-desc')?.value.trim() || curMts.desc,
+                        curriculum: (document.getElementById('edit-mts-curr')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
+                        facilities: (document.getElementById('edit-mts-fac')?.value || '').split('\n').map(s => s.trim()).filter(Boolean)
+                    };
+                    saveSiteState();
+                    populateAdminForms();
+                    showAdminToast('Profil & foto MTs Miftahun Najah berhasil disimpan!');
+                });
+            }
+
+            const adminSmaForm = document.getElementById('admin-sma-form');
+            if (adminSmaForm && !adminSmaForm.dataset.bound) {
+                adminSmaForm.dataset.bound = 'true';
+                adminSmaForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (!siteState.schools) siteState.schools = { mts: { ...defaultSiteState.schools.mts }, sma: { ...defaultSiteState.schools.sma } };
+                    const curSma = siteState.schools.sma || defaultSiteState.schools.sma;
+                    siteState.schools.sma = {
+                        ...curSma,
+                        image: document.getElementById('edit-sma-image')?.value.trim() || defaultSiteState.schools.sma.image,
+                        kepsek: document.getElementById('edit-sma-kepsek')?.value.trim() || curSma.kepsek,
+                        kuota: document.getElementById('edit-sma-kuota')?.value.trim() || curSma.kuota,
+                        desc: document.getElementById('edit-sma-desc')?.value.trim() || curSma.desc,
+                        curriculum: (document.getElementById('edit-sma-curr')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
+                        facilities: (document.getElementById('edit-sma-fac')?.value || '').split('\n').map(s => s.trim()).filter(Boolean)
+                    };
+                    saveSiteState();
+                    populateAdminForms();
+                    showAdminToast('Profil & foto SMA Islam As-Salsabila berhasil disimpan!');
+                });
+            }
+
+            const adminChangePassForm = document.getElementById('admin-change-pass-form');
+            if (adminChangePassForm && !adminChangePassForm.dataset.bound) {
+                adminChangePassForm.dataset.bound = 'true';
+                adminChangePassForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const newPassEl = document.getElementById('new-admin-pass');
+                    const newPass = newPassEl ? newPassEl.value.trim() : '';
+                    if (newPass.length < 4) return;
+                    siteState.adminPassword = newPass;
+                    saveSiteState();
+                    this.reset();
+                    showAdminToast('Password admin berhasil diperbarui!');
+                });
+            }
         }
 
-        const adminMtsFormEl = document.getElementById('admin-mts-form');
+        initAdminFormHandlers();
         if (adminMtsFormEl) {
             adminMtsFormEl.addEventListener('submit', function(e) {
                 e.preventDefault();
@@ -3074,6 +3074,7 @@
             if (bakedSiteState && !localStorage.getItem(STORAGE_KEY)) {
                 siteState = mergeWithDefaults(bakedSiteState);
             }
+            initAdminFormHandlers();
             applySiteStateToDOM();
             initPPDBAnnouncement();
             if (bakedSiteState && bakedSiteState.bakedAnnouncement && !localStorage.getItem(ANNOUNCEMENT_STORAGE_KEY)) {
